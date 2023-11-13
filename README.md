@@ -1,93 +1,149 @@
-# tp-final-poo
+# Instituto de Formación Técnica Superior Nro 18
+
+# CARRERA de TÉCNICO SUPERIOR en DESARROLLO DE SOFTWARE
+
+## Trabajo Práctico Final Integrador
+
+**Materia**: Desarrollo de Sistemas Orientados a Objetos  
+**Curso**: 1er Año  
+**Profesor**: Lic. Eduardo Iberti  
+**Ciclo Lectivo**: 2do Cuatrimestre 2023  
+**Fecha de entrega**: jueves 23 de Noviembre de 2023  
+
+### Tema
+
+Sistema de gestión de obras públicas con manejo de POO, importación de datasets desde un archivo csv y persistencia de objetos con ORM Peewee en una base de datos SQLite.
+
+### Requerimientos
+
+Se requiere desarrollar un software en Python para gestionar las obras urbanas de la Ciudad de Buenos Aires, tomando como origen de datos un dataset público del gobierno de la ciudad y haciendo uso del modelo ORM de peewee.
+
+#### Requerimientos funcionales y no funcionales:
+
+***1.*** En primer lugar, se debe crear una carpeta para el proyecto solución del TP, cuyo nombre debe contener el apellido de cada alumno integrante del equipo (cada apellido separado por guión).
+
+***2.*** Descargar el archivo csv que contiene los datos de las obras desde la url:
+
+https://cdn.buenosaires.gob.ar/datosabiertos/datasets/secretaria-general-y-relaciones-internacionales/ba-obras/observatorio-de-obras-urbanas.csv  
+
+- guardarlo en la carpeta del proyecto y analizar su estructura de datos (ver al pie del presente documento).
+
+***3.*** Crear el módulo “modelo_orm.py” que contenga la definición de las clases y atributos que considere necesarios, siguiendo el modelo ORM de Peewee para poder persistir los datos importados del dataset en una base de datos relacional de tipo SQLite llamada “obras_urbanas.db”, ubicada en la misma carpeta solución del proyecto. Aquí se debe incluir además la clase BaseModel heredando de peewee.Model.
+
+***4.*** Crear otro módulo “gestionar_obras.py” que contenga la definición de la clase abstracta “GestionarObra” y los siguientes métodos de clase:
+
+- **a.** extraer_datos(), que debe incluir las sentencias necesarias para manipular el dataset a través de un objeto Dataframe del módulo “pandas”.
+
+- **b.** conectar_db(), que debe incluir las sentencias necesarias para realizar la conexión a la base de datos “obras_urbanas.db”.
+
+- **c.** mapear_orm(), que debe incluir las sentencias necesarias para realizar la creación de la estructura de la base de datos (tablas y relaciones) utilizando el método de instancia “create_tables(list)” del módulo peewee.
+
+- **d.** limpiar_datos(), que debe incluir las sentencias necesarias para realizar la “limpieza” de los datos nulos y no accesibles del Dataframe.
+
+- **e.** cargar_datos(), que debe incluir las sentencias necesarias para persistir los datos de las obras (ya transformados y “limpios”) que contiene el objeto Dataframe en la base de datos relacional SQLite. Para ello se debe utilizar el método de clase Model create() en cada una de las clase del modelo ORM definido.
+
+- **f.** nueva_obra(), que debe incluir las sentencias necesarias para crear nuevas instancias de Obra. Se deben considerar los siguientes requisitos:
+
+    - todos los valores requeridos para la creación de estas nuevas instancias deben ser ingresados por teclado.
+    - para los valores correspondientes a registros de tablas relacionadas (foreign key), el valor ingresado debe buscarse en la tabla correspondiente mediante sentencia de búsqueda ORM, para obtener la instancia relacionada, si el valor ingresado no existe en la tabla, se le debe informar al usuario y solicitarle un nuevo ingreso por teclado.
+    - para persistir en la BD los datos de la nueva instancia de Obra debe usarse el método save() de Model del módulo peewee.
+    - este método debe retornar la nueva instancia de obra.
+
+- **g.** obtener_indicadores(), que debe incluir las sentencias necesarias para obtener información de las obras existentes en la base de datos SQLite a través de sentencias ORM.
+
+***5.*** La clase “Obra”, que es una de las clases que debe formar parte del modelo ORM, debe incluir los siguientes métodos de instancia con el objetivo de definir las diferentes etapas de avance de obra:
+
+- **a.** nuevo_proyecto().
+- **b.** iniciar_contratacion().
+- **c.** adjudicar_obra().
+- **d.** iniciar_obra().
+- **e.** actualizar_porcentaje_avance().
+- **f.** incrementar_plazo().
+- **i.** rescindir_obra().
+- **g.** incrementar_mano_obra().
+- **h.** finalizar_obra().
+
+***6.*** Se deberán crear nuevas instancias de Obra (dos instancias como mínimo) invocando al método de clase “GestionarObra.nueva_obra()”.
+
+***7.*** Cada una de las nuevas obras deben pasar por todas las etapas definidas, salvo incrementar_plazo() e incrementar_mano_obra() que son opcionales. Para ello se debe invocar a los métodos de instancia de la clase Obra, siguiendo el orden de la declaración de las etapas (desde nuevo_proyecto() hasta finalizar_obra() ó rescindir_obra()). Luego de cada cambio de estado del objeto Obra producto de una nueva etapa de avance de la obra, se deben persistir los nuevos valores usando el método save().
+
+***8.*** Para iniciar un nuevo proyecto de obra se debe invocar al método nuevo_proyecto(). Aquí la etapa inicial de las nuevas instancias de Obra debe tener el valor “Proyecto” (si este valor no existe en la tabla “etapas” de la BD, se deberá crear la instancia y luego insertar el nuevo registro). Los valores de los atributos tipo_obra, area_responsable y barrio deben ser alguno de los existentes en la base de datos.
+
+***9.*** A continuación, se debe iniciar la licitación/contratación de la obra, para ello se debe invocar al método iniciar_contratacion(), asignando el TipoContratacion (debe ser un valor existente en la BD) y el nro_contratacion.
+
+***10.*** Para adjudicar la obra a una empresa, se debe invocar al método adjudicar_obra() y asignarle la Empresa (debe ser una empresa existente en la BD) y el nro_expediente.
+
+***11.*** Para indicar el inicio de la obra, se debe invocar al método iniciar_obra(), y asignarle valores a los siguientes atributos: destacada, fecha_inicio, fecha_fin_inicial, fuente_financiamiento (debe ser un valor existente en la BD) y mano_obra.
+
+***12.*** Para registrar avances de la obra, se debe invocar al método actualizar_porcentaje_avance() y actualizar el valor del atributo porcentaje_avance.
+
+***13.*** Para incrementar el plazo de la obra, se debe invocar al método incrementar_plazo() y actualizar el valor del atributo plazo_meses. (Esta acción es opcional, pero el método debe estar definido).
+
+***14.*** Para incrementar la cantidad de mano de obra, se debe invocar al método incrementar_mano_obra() y actualizar el valor del atributo mano_obra. (Esta acción es opcional, pero el método debe estar definido).
+
+***15.*** Para indicar la finalización de una obra, se debe invocar al método finalizar_obra() y actualizar el valor del atributo etapa a “Finalizada” y del atributo porcentaje_avance a “100”.
+
+***16.*** Para indicar la rescisión de una obra, se debe invocar al método rescindir_obra() y actualizar el valor del atributo etapa a “Rescindida”.
+
+***17.*** Para finalizar la ejecución del programa, se debe invocar al método de clase GestionarObra.obtener_indicadores() para obtener y mostrar por consola la siguiente información:
+
+- **a.** Listado de todas las áreas responsables.
+- **b.** Listado de todos los tipos de obra.
+- **c.** Cantidad de obras que se encuentran en cada etapa.
+- **d.** Cantidad de obras y monto total de inversión por tipo de obra.
+- **e.** Listado de todos los barrios pertenecientes a las comunas 1, 2 y 3.
+- **f.** Cantidad de obras finalizadas y su y monto total de inversión en la comuna 1.
+- **g.** Cantidad de obras finalizadas en un plazo menor o igual a 24 meses.
+- **h.** Porcentaje total de obras finalizadas.
+- **i.** Cantidad total de mano de obra empleada.
+- **j.** Monto total de inversión.
+
+### Aclaraciones:
+
+***1.*** En la clase abstracta “GestionarObra”, todos sus métodos deben ser métodos de clase y sus atributos (en caso que considere que deba existir alguno) también serán atributos de clase.
+
+***2.*** Incluir código Python para manejar posibles excepciones donde considere conveniente para atrapar aquellas que puedan llegar a generarse.
 
 
+### Estructura del dataset “Obras Públicas”
 
-## Getting started
+Información de las obras públicas realizadas en la Ciudad. Información sobre empresa constructora, CUIT, fecha de inicio y fin, monto, descripción, ubicación y ministerio responsable de las obras públicas realizadas por el Gobierno de la Ciudad.
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
-
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
-
-## Add your files
-
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) or push an existing Git repository with the following command:
-
-```
-cd existing_repo
-git remote add origin https://gitlab.com/ifts-18/tp-final-poo.git
-git branch -M main
-git push -uf origin main
-```
-
-## Integrate with your tools
-
-- [ ] [Set up project integrations](https://gitlab.com/ifts-18/tp-final-poo/-/settings/integrations)
-
-## Collaborate with your team
-
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/ee/user/project/merge_requests/merge_when_pipeline_succeeds.html)
-
-## Test and Deploy
-
-Use the built-in continuous integration in GitLab.
-
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/index.html)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
-
-***
-
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+| Nombre                     | Tipo   | Descripción                |
+| -------------------------- | ------ | -------------------------- |
+| id                         | string | id                         |
+| entorno                    | string | entorno                    |
+| nombre                     | string | nombre                     |
+| etapa                      | string | etapa                      |
+| tipo                       | string | tipo                       |
+| area_responsable           | string | area_responsable           |   
+| descripcion                | string | descripcion                |
+| monto_contrato             | string | monto_contrato             |
+| comuna                     | string | comuna                     |
+| barrio                     | string | barrio                     |
+| direccion                  | string | direccion                  |
+| lat                        | string | lat                        |
+| lng                        | string | lng                        |
+| fecha_inicio               | string | fecha_inicio               |
+| fecha_fin_inicial          | string | fecha_fin_inicial          |
+| plazo_meses                | string | plazo_meses                |
+| porcentaje_avance          | string | porcentaje_avance          |
+| imagen_1                   | string | imagen_1                   |
+| imagen_2                   | string | imagen_2                   |
+| imagen_3                   | string | imagen_3                   |
+| imagen_4                   | string | imagen_4                   |
+| licitacion_oferta_empresa  | string | licitacion_oferta_empresa  |
+| licitacion_anio            | string | licitacion_anio            |
+| contratacion_tipo          | string | contratacion_tipo          |
+| nro_contratacion           | string | nro_contratacion           |
+| cuit_contratista           | string | cuit_contratista           |
+| beneficiarios              | string | beneficiarios              |
+| mano_obra                  | string | mano_obra                  |
+| compromiso                 | string | compromiso                 |
+| destacada                  | string | destacada                  |
+| ba_elige                   | string | ba_elige                   |
+| link_interno               | string | link_interno               |
+| pliego_descarga            | string | pliego_descarga            |
+| expediente_numero          | string | expediente_numero          |
+| estudio_ambiental_descarga | string | estudio_ambiental_descarga |
+| financiamiento             | string | financiamiento             |
