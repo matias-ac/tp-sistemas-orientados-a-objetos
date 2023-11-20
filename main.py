@@ -1,21 +1,12 @@
-import pandas as pd
+from gestionar_obras import GestionarObra
 
 DATASET = './dataset/observatorio-de-obras-urbanas.csv'
 
-def importar_datos_csv(archivo_csv: str):
-    try:
-        df = pd.read_csv(archivo_csv, sep=',')
-        return df
-    except FileNotFoundError as e:
-        print('Error al conectar con el dataset.', e)
+GestionarObra.conectar_db()
 
-data = importar_datos_csv(DATASET).to_html()
-print(data)
-
-# crea un archivo json con la data importada
-try:
-    file = open('data.html', 'xt')
-    file.write(data)
-    file.close()
-except FileExistsError as e:
-    print('No se puede crear el archivo.', e)
+print(GestionarObra.ver_dataframe())
+GestionarObra.extraer_datos(DATASET)
+print(GestionarObra.ver_dataframe())
+GestionarObra.limpiar_datos()
+print(GestionarObra.ver_dataframe())
+GestionarObra.obtener_indicadores()
