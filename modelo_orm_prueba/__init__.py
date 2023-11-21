@@ -1,0 +1,12 @@
+# from .area_responsable import *
+# from .empresa import *
+# from .barrio import *
+# from .adjudicacion import *
+# from .comuna import *
+# from .entorno import *
+# from .etapa import *
+# from .obra import *
+# from .tipo_de_contratacion import *
+# from .tipo_de_financiamiento import *
+# from .tipo_de_obra import *
+# from .ubicacion import *

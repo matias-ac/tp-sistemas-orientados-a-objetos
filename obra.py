@@ -18,7 +18,7 @@ class Obra(BaseModel):
     tipo_de_obra = ForeignKeyField(TipoDeObra,backref='obras')
     fecha_inicio = CharField() # Ver de usar tipo de dato Date
     fecha_fin_inicial = CharField() # Mismo caso fecha_inicio
-    plazo_meses = IntegerField(max_lenght=4)
+    plazo_meses = IntegerField(4)
     entorno = ForeignKeyField(Entorno,backref='obras')
     area_responsable = ForeignKeyField(AreaResponsable,backref='obras')
     etapa = ForeignKeyField(Etapa,backref='obras')
