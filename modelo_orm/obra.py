@@ -1,5 +1,12 @@
 from peewee import *
 from base_model import BaseModel
+from tipo_de_obra import TipoDeObra
+from entorno import Entorno
+from area_responsable import AreaResponsable
+from etapa import Etapa
+from ubicacion import Ubicacion
+from adjudicacion import Adjudicacion
+from tipo_de_financiamiento import TipoDeFinanciamiento
 
 class Obra(BaseModel):
     id = AutoField()
@@ -8,6 +15,16 @@ class Obra(BaseModel):
     mano_obra = IntegerField(4)
     porcentaje_avance = FloatField(5)
     destacada = BooleanField()
+    tipo_de_obra = ForeignKeyField(TipoDeObra,backref='obras')
+    fecha_inicio = CharField() # Ver de usar tipo de dato Date
+    fecha_fin_inicial = CharField() # Mismo caso fecha_inicio
+    plazo_meses = IntegerField(max_lenght=4)
+    entorno = ForeignKeyField(Entorno,backref='obras')
+    area_responsable = ForeignKeyField(AreaResponsable,backref='obras')
+    etapa = ForeignKeyField(Etapa,backref='obras')
+    ubicacion = ForeignKeyField(Ubicacion,backref='obras')
+    adjudicacion = ForeignKeyField(Adjudicacion,backref='obras')
+    financiamiento = ForeignKeyField(TipoDeFinanciamiento, backref='obras')
 
     class Meta:
         db_table = 'obras'
