@@ -1,0 +1,63 @@
+from peewee import *
+from base_model import BaseModel
+from tipo_de_obra import TipoDeObra
+from entorno import Entorno
+from area_responsable import AreaResponsable
+from etapa import Etapa
+from ubicacion import Ubicacion
+from adjudicacion import Adjudicacion
+from tipo_de_financiamiento import TipoDeFinanciamiento
+
+class Obra(BaseModel):
+    id = AutoField()
+    nombre = CharField(max_length=300)
+    descripcion = CharField(max_length=500)
+    mano_obra = IntegerField(4)
+    porcentaje_avance = FloatField(5)
+    destacada = BooleanField()
+    tipo_de_obra = ForeignKeyField(TipoDeObra,backref='obras')
+    fecha_inicio = CharField() # Ver de usar tipo de dato Date
+    fecha_fin_inicial = CharField() # Mismo caso fecha_inicio
+    plazo_meses = IntegerField(4)
+    entorno = ForeignKeyField(Entorno,backref='obras')
+    area_responsable = ForeignKeyField(AreaResponsable,backref='obras')
+    etapa = ForeignKeyField(Etapa,backref='obras')
+    ubicacion = ForeignKeyField(Ubicacion,backref='obras')
+    adjudicacion = ForeignKeyField(Adjudicacion,backref='obras')
+    financiamiento = ForeignKeyField(TipoDeFinanciamiento, backref='obras')
+
+    class Meta:
+        db_table = 'obras'
+
+    def nuevo_proyecto(self):
+        # se inicia en etapa 'proyecto' --> debe asignar un nuevo valor a tabla 'etapas'
+        # seria una nueva licitacion
+        pass
+
+    def iniciar_contratacion(self):
+        # debe asignar tipo_contratacion y nro_contratacion
+        pass
+
+    def adjudicar_obra(self):
+        # debe asignar la empresa y el nro_expediente
+        pass
+
+    def iniciar_obra(self):
+        # debe asignar valores a:
+        # destacada, fecha_inicio, fecha_fin_inicial, fuente_financiamiento, mano_obra
+        pass
+
+    def actualizar_porcentaje_avance(self):
+        pass
+
+    def incrementar_plazo(self):
+        pass
+
+    def incrementar_mano_obra(self):
+        pass
+
+    def finalizar_obra(self):
+        pass
+
+    def rescindir_obra(self):
+        pass
