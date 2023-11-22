@@ -31,6 +31,18 @@ class GestionarObraPublica(GestionarObra):
 
     @classmethod
     def limpiar_datos(cls):
+        # columnas_limpiar=COLUMNAS_ELEGIDAS
+        # for columna in columnas_limpiar:
+        #     cls.__df[columna] = cls.__df[columna].str.strip().str.lower()
+        #     cls.__df.drop_duplicates(subset=[columna], inplace=True)
+        #     cls.__df.dropna(subset=[columna], inplace=True)
+        #     data_unique = list(cls.__df[columna].unique())
+        #     print(f"Columna: {columna}")
+        #     print(cls.__df.head())
+        #     print(cls.__df.count())
+        #     print(data_unique)
+        #     print("------")
+
         #comuna
                 # cls.__df['comuna'] = cls.__df['comuna'].str.strip().str.lower()
                 # cls.__df.drop_duplicates(subset=['comuna'], inplace=True)
@@ -38,32 +50,35 @@ class GestionarObraPublica(GestionarObra):
                 # data_unique_comuna = list(cls.__df['comuna'].unique())
                 # print(cls.__df.head())
                 # print(cls.__df.count())
-               
                 # print(data_unique_comuna)
+
         #barrio
-                # cls.__df['barrio'] = cls.__df['barrio'].str.strip().str.lower()
+                # cls.__df['barrio'] = cls.__df['barrio'].str.strip().str.upper()
                 # #cls.__df.drop_duplicates(subset=['barrio'], inplace=True) #depende, porque despues ya traigo los elementos unico,seria al pepe
                 # cls.__df.dropna(subset=['barrio'],inplace=True)
-                # data_unique_comuna = list(cls.__df['barrio'].unique())
+                # data_unique_barrio = list(cls.__df['barrio'].unique())
                 # print(cls.__df.head())
                 # print(cls.__df.count())
-                # print(data_unique_comuna)
+                # print(data_unique_barrio)
+        
         # #direccion
                 # cls.__df['direccion'] = cls.__df['direccion'].str.strip().str.lower()
                 # #cls.__df.drop_duplicates(subset=['direccion'], inplace=True)
                 # cls.__df.dropna(subset=['direccion'],inplace=True)
-                # data_unique_comuna = list(cls.__df['direccion'].unique())
+                # data_unique_direccion = list(cls.__df['direccion'].unique())
                 # print(cls.__df.head())
                 # print(cls.__df.count())
-                # print(data_unique_comuna)
+                # print(data_unique_direccion)
+        
         #entorno
-                # cls.__df['entorno'] = cls.__df['entorno'].str.strip().str.lower()
+                # cls.__df['entorno'] = cls.__df['entorno'].str.strip().str.upper()
                 # #cls.__df.drop_duplicates(subset=['entorno'], inplace=True)
                 # cls.__df.dropna(subset=['entorno'],inplace=True)
-                # data_unique_comuna = list(cls.__df['entorno'].unique())
+                # data_unique_entorno = list(cls.__df['entorno'].unique())
                 # print(cls.__df.head())
                 # print(cls.__df.count())
-                # print(data_unique_comuna)
+                # print(data_unique_entorno)
+        
         #etapa
                 # cls.__df['etapa'] = cls.__df['etapa'].str.strip().str.lower()
                 # cls.__df.drop_duplicates(subset=['etapa'], inplace=True)
@@ -82,8 +97,143 @@ class GestionarObraPublica(GestionarObra):
                 # print(cls.__df.count())
                 # print(data_unique_cuit)
        
+        #tipo contratacion
+                # cls.__df['contratacion_tipo'] = cls.__df['contratacion_tipo'].str.strip().str.lower()
+                # cls.__df.drop_duplicates(subset=['contratacion_tipo'], inplace=True)
+                # cls.__df.dropna(subset=['contratacion_tipo'],inplace=True)
+                # data_unique_contratacion = list(cls.__df['contratacion_tipo'].unique())
+                # # print(cls.__df.head())
+                # # print(cls.__df.count())
+                # print(data_unique_contratacion)
+
+        #tipo obra
+                # cls.__df['tipo'] = cls.__df['tipo'].str.strip().str.lower()
+                # cls.__df.drop_duplicates(subset=['tipo'], inplace=True)
+                # cls.__df.dropna(subset=['tipo'],inplace=True)
+                # data_unique_tipo = list(cls.__df['tipo'].unique())
+                # # print(cls.__df.head())
+                # # print(cls.__df.count())
+                # print(data_unique_tipo)
+        
+        #area_responsable
+                # cls.__df['area_responsable'] = cls.__df['area_responsable'].str.strip().str.upper()
+                # cls.__df.drop_duplicates(subset=['area_responsable'], inplace=True)
+                # cls.__df.dropna(subset=['area_responsable'],inplace=True)
+                # data_unique_area_responsable = list(cls.__df['area_responsable'].unique())
+                # # print(cls.__df.head())
+                # # print(cls.__df.count())
+                # print(data_unique_area_responsable)
+        
+        #descripcion
+                # cls.__df['descripcion'] = cls.__df['descripcion'].str.strip().str.lower()
+                # cls.__df.drop_duplicates(subset=['descripcion'], inplace=True)
+                # cls.__df.dropna(subset=['descripcion'],inplace=True)
+                # data_unique_descripcion = list(cls.__df['descripcion'].unique())
+                # # print(cls.__df.head())
+                # # print(cls.__df.count())
+                # print(data_unique_descripcion)
+        
+
+
+        #monto_contrato
+                # cls.__df['monto_contrato'] = cls.__df['monto_contrato'].str.strip().str.lower()
+                # cls.__df.drop_duplicates(subset=['monto_contrato'], inplace=True)
+                # cls.__df.dropna(subset=['monto_contrato'],inplace=True)
+                # data_unique_monto_contrato = list(cls.__df['monto_contrato'].unique())
+                # # print(cls.__df.head())
+                # # print(cls.__df.count())
+                # print(data_unique_monto_contrato)
+
+
+        #fecha_inicio
+                # cls.__df['fecha_inicio'] = cls.__df['fecha_inicio'].str.strip()
+                # cls.__df.drop_duplicates(subset=['fecha_inicio'], inplace=True)
+                # cls.__df.dropna(subset=['fecha_inicio'],inplace=True)
+                # data_unique_fecha_inicio = list(cls.__df['fecha_inicio'].unique())
+                # print(cls.__df.head())
+                # print(cls.__df.count())
+                # print(data_unique_fecha_inicio)
+
+
+
+        #fecha_fin_inicial
+                # cls.__df['fecha_fin_inicial'] = cls.__df['fecha_fin_inicial'].str.strip()
+                # cls.__df.drop_duplicates(subset=['fecha_fin_inicial'], inplace=True)
+                # cls.__df.dropna(subset=['fecha_fin_inicial'],inplace=True)
+                # data_unique_tipo = list(cls.__df['fecha_fin_inicial'].unique())
+                # print(cls.__df.head())
+                # print(cls.__df.count())
+                # print(data_unique_tipo)
+
+        #plazo_meses
+                # cls.__df['plazo_meses'] = cls.__df['plazo_meses'].str.strip()
+                # cls.__df.drop_duplicates(subset=['plazo_meses'], inplace=True)
+                # cls.__df.dropna(subset=['plazo_meses'],inplace=True)
+                # data_unique_plazo_meses = list(cls.__df['plazo_meses'].unique())
+                # print(cls.__df.head())
+                # print(cls.__df.count())
+                # print(data_unique_plazo_meses)
+
+
+        #porcentaje_avance
+                # cls.__df['porcentaje_avance'] = cls.__df['porcentaje_avance'].str.rstrip('%') #elimino ese signo los que ya tienen, para que despues no se repita
+                # cls.__df['porcentaje_avance'] = cls.__df['porcentaje_avance'].str.strip()+ '%' # le asigno ese signo a todos
+                # cls.__df.drop_duplicates(subset=['porcentaje_avance'], inplace=True)
+                # cls.__df.dropna(subset=['porcentaje_avance'],inplace=True)
+                # data_unique_porcentaje_avance = list(cls.__df['porcentaje_avance'].unique())
+                # print(cls.__df.head())
+                # print(cls.__df.count())
+                # print(data_unique_porcentaje_avance)
+
+        #licitacion_oferta_empresa
+                # cls.__df['licitacion_oferta_empresa'] = cls.__df['licitacion_oferta_empresa'].str.strip().str.upper()
+                # cls.__df.drop_duplicates(subset=['licitacion_oferta_empresa'], inplace=True)
+                # cls.__df.dropna(subset=['licitacion_oferta_empresa'],inplace=True)
+                # data_unique_licitacion_oferta_empresa = list(cls.__df['licitacion_oferta_empresa'].unique())
+                # print(cls.__df.head())
+                # print(cls.__df.count())
+                # print(data_unique_licitacion_oferta_empresa)
+
+
+        #licitacion_anio
+                # cls.__df['licitacion_anio'] = cls.__df['licitacion_anio'].str.strip()
+                # cls.__df.drop_duplicates(subset=['licitacion_anio'], inplace=True)
+                # cls.__df.dropna(subset=['licitacion_anio'],inplace=True)
+                # data_unique_licitacion_anio= list(cls.__df['licitacion_anio'].unique())
+                # print(cls.__df.head())
+                # print(cls.__df.count())
+                # print(data_unique_licitacion_anio)
+
+
+        #mano_obra
+                # cls.__df['mano_obra'] = cls.__df['mano_obra'].str.strip()
+                # cls.__df.drop_duplicates(subset=['mano_obra'], inplace=True)
+                # cls.__df.dropna(subset=['mano_obra'],inplace=True)
+                # data_unique_mano_obra = list(cls.__df['mano_obra'].unique())
+                # print(cls.__df.head())
+                # print(cls.__df.count())
+                # print(data_unique_mano_obra)
+
+        #destacada
+                # cls.__df['destacada'] = cls.__df['destacada'].str.strip()
+                # cls.__df.drop_duplicates(subset=['destacada'], inplace=True)
+                # cls.__df.dropna(subset=['destacada'],inplace=True)
+                # data_unique_destacada = list(cls.__df['destacada'].unique())
+                # print(cls.__df.head())
+                # print(cls.__df.count())
+                # print(data_unique_destacada)
+
+        #expediente-numero 
+                # cls.__df['expediente-numero'] = cls.__df['expediente-numero'].str.strip()
+                # cls.__df.drop_duplicates(subset=['expediente-numero'], inplace=True)
+                # cls.__df.dropna(subset=['expediente-numero'],inplace=True)
+                # data_unique_expediente_numero  = list(cls.__df['expediente-numero'].unique())
+                # print(cls.__df.head())
+                # print(cls.__df.count())
+                # print(data_unique_expediente_numero)
+
         #financiamiento
-                # cls.__df['financiamiento'] = cls.__df['financiamiento'].str.strip().str.upper()
+                # cls.__df['financiamiento'] = cls.__df['financiamiento'].str.strip()
                 # cls.__df.drop_duplicates(subset=['financiamiento'], inplace=True)
                 # cls.__df.dropna(subset=['financiamiento'],inplace=True)
                 # data_unique_financiamiento = list(cls.__df['financiamiento'].unique())
@@ -92,14 +242,13 @@ class GestionarObraPublica(GestionarObra):
                 # print(data_unique_financiamiento)
 
 
-        
-        # try:
+         #try:
         #     datos_limpios = cls.__dataframe.dropna()
         #     cls.__dataframe = datos_limpios
         #  except:
         #     print('algo falló')
-        # #raise 'ERROR: limpiar_datos no implementado'
-
+         #raise 'ERROR: limpiar_datos no implementado'
+         pass
     @classmethod
     def cargar_datos(cls):
         # debe persistir los datos de las obras
@@ -122,6 +271,7 @@ class GestionarObraPublica(GestionarObra):
             print('No existe el dataframe.')
 
 
-
+GestionarObraPublica()
 GestionarObraPublica.extraer_datos(DATASET,COLUMNAS_ELEGIDAS)
 GestionarObraPublica.limpiar_datos()
+GestionarObraPublica.cargar_datos()
