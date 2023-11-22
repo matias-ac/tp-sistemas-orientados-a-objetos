@@ -1,35 +1,32 @@
 import pandas as pd
-import bd as bd
-from constantes import COLUMNAS_ELEGIDAS
+import bd as base_datos
+from gestionar_obra import GestionarObra
 
-class GestionarObra():
+class GestionarObraPublica(GestionarObra):
 
-    __dataframe: pd.DataFrame
+    __df: pd.DataFrame
 
     @classmethod
-    def extraer_datos(cls, archivo_csv: str):
+    def extraer_datos(cls, archivo_csv: str, columnas_elegidas: list):
         try:
-            cls.__dataframe = pd.read_csv(archivo_csv, usecols=COLUMNAS_ELEGIDAS)
+            cls.__df = pd.read_csv(archivo_csv, usecols=columnas_elegidas)
         except FileNotFoundError as e:
             print('Error al conectar con el dataset.', e)
 
     @classmethod
     def conectar_db(cls):
         try:
-            bd.bd.connect()
-            print(f'BD {bd.NOMBRE}: CONEXIÓN ESTABLECIDA.')
+            base_datos.bd.connect()
+            print(f'BD {base_datos.NOMBRE}: CONEXIÓN ESTABLECIDA.')
         except:
-            print(f'BD {bd.NOMBRE}: CONEXIÓN FALLIDA.')
+            print(f'BD {base_datos.NOMBRE}: CONEXIÓN FALLIDA.')
 
     @classmethod
-    def mapear_orm(cls):
-        # debe usar create_tables([tablas]) para crear las tablas
-        # siguiendo el modelo definido en el modelo_orm
-        # si en cada clase (que es una tabla) definimos un método
-        # para crear esa misma tabla (esa misma clase) entonces
-        # lo podemos invocar acá
-        # y lo mismo para las tablas que requiera este método de mapear
-        raise 'ERROR: mapear_orm no implementado'
+    def mapear_orm(cls, tablas: list):
+        try:
+            base_datos.bd.create_tables(tablas)
+        except:
+            print('Algo falló al crear las tablas.')
 
     @classmethod
     def limpiar_datos(cls):
@@ -60,6 +57,6 @@ class GestionarObra():
     @classmethod
     def ver_dataframe(cls):
         try:
-            return cls.__dataframe
+            return cls.__df
         except:
             print('No existe el dataframe.')
