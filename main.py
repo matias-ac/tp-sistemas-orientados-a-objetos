@@ -1,12 +1,13 @@
-from gestionar_obras import GestionarObra
+from gestionar_obra_publica import GestionarObraPublica
+from modelo_orm import tablas
+from constantes import COLUMNAS_ELEGIDAS, DATASET
 
-DATASET = './dataset/observatorio-de-obras-urbanas.csv'
+GestionarObraPublica.conectar_db()
 
-GestionarObra.conectar_db()
+GestionarObraPublica.extraer_datos(DATASET, COLUMNAS_ELEGIDAS)
+print(GestionarObraPublica.ver_dataframe())
 
-print(GestionarObra.ver_dataframe())
-GestionarObra.extraer_datos(DATASET)
-print(GestionarObra.ver_dataframe())
-GestionarObra.limpiar_datos()
-print(GestionarObra.ver_dataframe())
-GestionarObra.obtener_indicadores()
+#GestionarObraPublica.limpiar_datos()
+#print(GestionarObraPublica.ver_dataframe())
+
+GestionarObraPublica.mapear_orm(tablas)

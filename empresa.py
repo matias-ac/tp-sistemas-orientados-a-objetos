@@ -8,7 +8,3 @@ class Empresa(BaseModel):
 
     class Meta:
         db_table = 'empresas'
-
-#empresa = Empresa('30548939689', 'Hola Mundo SA')
-#print(empresa)
-#print('hola mundo')
