@@ -241,14 +241,22 @@ class GestionarObraPublica(GestionarObra):
                 # print(data_unique_expediente_numero)
 
         #financiamiento
-                cls.__df['financiamiento'] = cls.__df['financiamiento'].str.strip().str.upper()
-                cls.__df.drop_duplicates(subset=['financiamiento'], inplace=True)
-                cls.__df.dropna(subset=['financiamiento'],inplace=True)
-                data_unique_financiamiento = list(cls.__df['financiamiento'].unique())
+                # cls.__df['financiamiento'] = cls.__df['financiamiento'].str.strip().str.upper()
+                # cls.__df.drop_duplicates(subset=['financiamiento'], inplace=True)
+                # cls.__df.dropna(subset=['financiamiento'],inplace=True)
+                # data_unique_financiamiento = list(cls.__df['financiamiento'].unique())
+                # print(cls.__df.head())
+                # print(cls.__df.count())
+                # print(data_unique_financiamiento)
+        
+        #licitacion_oferta_empresa
+                cls.__df['licitacion_oferta_empresa'] = cls.__df['licitacion_oferta_empresa'].str.strip().str.upper()
+                cls.__df.drop_duplicates(subset=['licitacion_oferta_empresa'], inplace=True)
+                cls.__df.dropna(subset=['licitacion_oferta_empresa'],inplace=True)
+                data_unique_financiamiento = list(cls.__df['licitacion_oferta_empresa'].unique())
                 print(cls.__df.head())
                 print(cls.__df.count())
                 print(data_unique_financiamiento)
-
 
          #try:
         #     datos_limpios = cls.__dataframe.dropna()
@@ -256,7 +264,7 @@ class GestionarObraPublica(GestionarObra):
         #  except:
         #     print('algo falló')
          #raise 'ERROR: limpiar_datos no implementado'
-    pass
+       #pass
 
 
     @classmethod
@@ -331,21 +339,21 @@ class GestionarObraPublica(GestionarObra):
             # print("Se han persistido los tipos de transporte en la BD.")
         
         #Tipo de Financiamiento 
-            data_unique_tipoFinanciamiento = list(cls.__df['financiamiento'].unique())
-            print(data_unique_tipoFinanciamiento)
-            for elem in data_unique_tipoFinanciamiento:
-               print("Elemento:", elem)
-               try:
-                TipoDeFinanciamiento.create(nombre=elem)
-               except sqlite3.IntegrityError as e:
-                print("Error al insertar un nuevo registro en la tabla tipos_financimaiento.", e)
-            print("Se han persistido los tipos de transporte en la BD.")
+            # data_unique_tipoFinanciamiento = list(cls.__df['financiamiento'].unique())
+            # print(data_unique_tipoFinanciamiento)
+            # for elem in data_unique_tipoFinanciamiento:
+            #    print("Elemento:", elem)
+            #    try:
+            #     TipoDeFinanciamiento.create(nombre=elem)
+            #    except sqlite3.IntegrityError as e:
+            #     print("Error al insertar un nuevo registro en la tabla tipos_financimaiento.", e)
+            # print("Se han persistido los tipos de transporte en la BD.")
 
             
 
 
         #raise 'ERROR: cargar_datos no implementado'
-        #pass
+        pass
     
     @classmethod
     def nueva_obra(cls):
