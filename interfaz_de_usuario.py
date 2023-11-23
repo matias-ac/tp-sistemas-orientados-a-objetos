@@ -36,7 +36,7 @@ def importar_barrios(csv: str):
 
 barrios = importar_barrios(DATASET)
 unique_barrios = barrios['barrio'].str.lower().drop_duplicates().tolist()
-print(unique_barrios)
+#print(unique_barrios)
 
 def importar_areas_responsables(cvs: str):
     try: 
@@ -47,7 +47,7 @@ def importar_areas_responsables(cvs: str):
 
 areas = importar_areas_responsables(DATASET)
 unique_areas = areas['area_responsable'].str.lower().drop_duplicates().to_list()
-print(unique_areas)
+#print(unique_areas)
 
 def importar_tipos_obras(cvs: str):
     try:
@@ -58,7 +58,7 @@ def importar_tipos_obras(cvs: str):
 
 tipos = importar_tipos_obras(DATASET)
 unique_tipos = tipos['tipo'].str.lower().drop_duplicates().to_list()
-print(unique_tipos)
+#print(unique_tipos)
 
 
 ###############################################################
@@ -77,29 +77,45 @@ def ejecutar_opcion_ingresada(opcion:int):
             nombre = str(input('# Ingrese el nombre del proyecto: '))
             descripcion = str(input('# Ingrese la descripcion: '))
             # tipo_obra = 
+            # area_responsable =
+            # barrio = 
             # nuevo_proyecto()
-            # define estado de etapa en PROYECTO
+            #       ---
+            # define:
+            # etapa => PROYECTO
             # los valores de 
             #       tipo_de_obra, area_responsable y barrio 
             # deben ser alguno de los existentes en la db
                   
         case 2:
             print('\n|=========| Insertar nueva contratacion |==========|')
+            # tipo_contratacion = 
+            nro_contratacion = str(input('# Ingrese el numero de contratacion: '))
             # iniciar_contratacion()
+            #       ---
             # asigna
             # tipoContratacion (valor existente en la bd)
             # nro_contratacion
 
         case 3: 
             print('\n|=========| Adjudicar obra |==========|')
+            # empresa =
+            nro_expediente = str(input('# Ingrese el numero de expediente: '))
             # adjudicar_obra()
+            #       ----
             # asigna
             # empresa (existente en la bd)
-            # nro_contratacion
+            # nro_expediente
 
         case 4: 
             print('\n|=========| Iniciar obra |==========|')
+            destacada = str(input('# Es destacada? *Ingrese SI o NO* '))
+            fecha_inicio = str(input('# Ingrese la fecha de inicio: '))
+            fecha_fin_inicio = str(input('# Ingrese la fecha final: '))
+            # fuente_financiamiento =
+            mano_obra = int(input('# Ingrese la cantidad de trabajadores: ')) 
             # iniciar_obra()
+            #       -------
             # asigna:
             # destacada
             # fecha_inicio
@@ -110,19 +126,19 @@ def ejecutar_opcion_ingresada(opcion:int):
         case 5:
             print('\n|=========| Actualizar porcentaje de avance |==========|')
             # actualizar_porcentaje_obra()
-            # actualiza:
+            # actualiza atributo:
             # porcentaje_avance
 
         case 6:
             print('\n|=========| Incrementar plazo |==========|')
             # incrementar_plazo()
-            # actualiza:
+            # actualiza atributo:
             # plazo_meses
 
         case 7: 
             print('\n|=========| Incrementar mano de obra |==========|')
             # incrementar_mano_obra()
-            # actualiza:
+            # actualiza atributo:
             # mano_obra
 
         case 8:
