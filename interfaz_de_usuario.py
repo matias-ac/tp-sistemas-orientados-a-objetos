@@ -25,7 +25,8 @@ TEXTO_OPCIONES = '''
 '''
 
 ERROR_GENERICO = '# Operación fallida, intente nuevamente'
-# deje aca
+
+# funciones para buscar las opciones que puede ingresar el usuario
 def importar_barrios(csv: str):
     try:
         df = pd.read_csv(csv, usecols=['barrio'])
@@ -34,14 +35,40 @@ def importar_barrios(csv: str):
         print('error')
 
 barrios = importar_barrios(DATASET)
-print(barrios)
+unique_barrios = barrios['barrio'].str.lower().drop_duplicates().tolist()
+print(unique_barrios)
 
+def importar_areas_responsables(cvs: str):
+    try: 
+        df = pd.read_csv(cvs, usecols=['area_responsable'])
+        return df
+    except FileNotFoundError as e:
+        print('error')
+
+areas = importar_areas_responsables(DATASET)
+unique_areas = areas['area_responsable'].str.lower().drop_duplicates().to_list()
+print(unique_areas)
+
+def importar_tipos_obras(cvs: str):
+    try:
+        df = pd.read_csv(cvs, usecols=['tipo'])
+        return df
+    except FileNotFoundError as e:
+        print('error')
+
+tipos = importar_tipos_obras(DATASET)
+unique_tipos = tipos['tipo'].str.lower().drop_duplicates().to_list()
+print(unique_tipos)
+
+
+###############################################################
 
 # para los valores correspondientes a registros de tablas relacionadas (foreign key)
 # (tipo_de_obra, entorno, area_responsable, etapa, ubicacion, adjudicacion, financiamiento), 
 # el valor ingresado debe buscarse en la tabla correspondiente mediante sentencia 
 # de búsqueda ORM, para obtener la instancia relacionada, si el valor ingresado no 
-# existe en la tabla, se le debe informar al usuario y solicitarle un nuevo ingreso por teclado.
+# existe en la tabla, se le debe informar al usuario y solicitarle un nuevo ingreso por teclado.    
+    
 
 def ejecutar_opcion_ingresada(opcion:int):
     match opcion:
@@ -49,7 +76,7 @@ def ejecutar_opcion_ingresada(opcion:int):
             print('\n|=========| Iniciar nuevo proyecto |==========|')
             nombre = str(input('# Ingrese el nombre del proyecto: '))
             descripcion = str(input('# Ingrese la descripcion: '))
-            
+            # tipo_obra = 
             # nuevo_proyecto()
             # define estado de etapa en PROYECTO
             # los valores de 
@@ -122,4 +149,4 @@ def ejecutar_programa():
     except ValueError:
         print('# Opción invalida')
 
-#ejecutar_programa()
+ejecutar_programa()
