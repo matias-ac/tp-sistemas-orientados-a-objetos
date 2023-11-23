@@ -12,19 +12,19 @@ class Obra(BaseModel):
     id = AutoField()
     nombre = CharField(max_length=300)
     descripcion = CharField(max_length=500)
-    mano_obra = IntegerField(4)
-    porcentaje_avance = FloatField(5)
-    destacada = BooleanField()
+    mano_obra = IntegerField(default=0)
+    porcentaje_avance = FloatField(default=0)
+    destacada = BooleanField(default='Sin definir')
     tipo_de_obra = ForeignKeyField(TipoDeObra,backref='obras')
-    fecha_inicio = CharField() # Ver de usar tipo de dato Date
-    fecha_fin_inicial = CharField() # Mismo caso fecha_inicio
+    fecha_inicio = CharField(default='Sin definir') # Ver de usar tipo de dato Date
+    fecha_fin_inicial = CharField(default='Sin definir') # Mismo caso fecha_inicio
     plazo_meses = IntegerField(4)
     entorno = ForeignKeyField(Entorno,backref='obras')
     area_responsable = ForeignKeyField(AreaResponsable,backref='obras')
     etapa = ForeignKeyField(Etapa,backref='obras')
     ubicacion = ForeignKeyField(Ubicacion,backref='obras')
-    adjudicacion = ForeignKeyField(Adjudicacion,backref='obras')
-    financiamiento = ForeignKeyField(TipoDeFinanciamiento, backref='obras')
+    adjudicacion = ForeignKeyField(Adjudicacion,backref='obras', null=True)
+    financiamiento = ForeignKeyField(TipoDeFinanciamiento, backref='obras', null=True)
 
     class Meta:
         db_table = 'obras'

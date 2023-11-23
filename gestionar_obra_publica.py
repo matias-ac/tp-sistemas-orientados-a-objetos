@@ -1,6 +1,7 @@
 import pandas as pd
 import bd as base_datos
 from gestionar_obra import GestionarObra
+from modelo_orm import Obra
 
 class GestionarObraPublica(GestionarObra):
 
@@ -48,7 +49,11 @@ class GestionarObraPublica(GestionarObra):
 
     @classmethod
     def nueva_obra(cls):
-        raise 'ERROR: nueva_obra no implementado'
+        # tiene que crear nuevas instancias de Obra
+        nueva_obra = Obra
+        nueva_obra.nuevo_proyecto()
+
+        #raise 'ERROR: nueva_obra no implementado'
 
     @classmethod
     def obtener_indicadores(cls):
