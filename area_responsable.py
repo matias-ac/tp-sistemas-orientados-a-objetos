@@ -6,4 +6,4 @@ class AreaResponsable(BaseModel):
     nombre = CharField(max_length=100)
 
     class Meta:
-        db_table = 'areas_responsables'
+        table_name = 'areas_responsables'

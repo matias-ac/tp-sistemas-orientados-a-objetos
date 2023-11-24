@@ -4,9 +4,9 @@ from tipo_de_contratacion import TipoDeContratacion
 
 class Licitacion(BaseModel):
     id = AutoField()
-    tipo_contratacion = ForeignKeyField(TipoDeContratacion,backref='Licitaciones')
-    nro_contratacion = CharField(max_length=50, unique = True)
+    tipo_contratacion = ForeignKeyField(TipoDeContratacion, backref='licitaciones')
+    nro_contratacion = CharField(max_length=50)
     anio = IntegerField()
 
     class Meta:
-        db_table = 'licitaciones'
+        table_name = 'licitaciones'

@@ -3,8 +3,8 @@ from base_model import BaseModel
 
 class Empresa(BaseModel):
     id = AutoField()
-    cuit = CharField(max_length=11, unique=True)
-    razon_social = CharField(max_length=100, unique=True)
+    cuit = CharField(max_length=11)
+    razon_social = CharField(max_length=100)
 
     class Meta:
-        db_table = 'empresas'
+        table_name = 'empresas'

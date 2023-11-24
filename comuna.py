@@ -6,4 +6,4 @@ class Comuna(BaseModel):
     numero = IntegerField()
 
     class Meta:
-        db_table = 'comunas'
+        table_name = 'comunas'

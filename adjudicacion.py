@@ -11,4 +11,4 @@ class Adjudicacion(BaseModel):
     expediente_numero = CharField()
 
     class Meta:
-        db_table = 'adjudicaciones'
+        table_name = 'adjudicaciones'

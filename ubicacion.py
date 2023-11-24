@@ -8,4 +8,4 @@ class Ubicacion(BaseModel):
     barrio = ForeignKeyField(Barrio, backref='ubicaciones')
 
     class Meta:
-        db_table = 'ubicaciones'
+        table_name = 'ubicaciones'

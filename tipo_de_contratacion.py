@@ -6,4 +6,4 @@ class TipoDeContratacion(BaseModel):
     nombre = CharField()
 
     class Meta:
-        db_table = 'tipos_de_contratacion'
+        table_name = 'tipos_de_contratacion'
