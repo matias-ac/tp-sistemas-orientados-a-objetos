@@ -1,6 +1,7 @@
 import sqlite3
 import pandas as pd
 import bd as base_datos
+from peewee import *
 from constantes import *
 from gestionar_obra import GestionarObra
 from modelo_orm import *

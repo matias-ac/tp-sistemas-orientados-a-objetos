@@ -5,7 +5,7 @@ from constantes import COLUMNAS_ELEGIDAS, DATASET
 GestionarObraPublica.conectar_db()
 
 GestionarObraPublica.extraer_datos(DATASET, COLUMNAS_ELEGIDAS)
-print(GestionarObraPublica.ver_dataframe())
+#print(GestionarObraPublica.ver_dataframe())
 
 #GestionarObraPublica.limpiar_datos()
 #print(GestionarObraPublica.ver_dataframe())
