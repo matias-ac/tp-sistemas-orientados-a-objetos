@@ -106,3 +106,16 @@ BARRIOS = [
     {'opcion': 47, 'nombre' : 'Villa del Parque'},
     {'opcion': 48, 'nombre' : 'Velez Sarfield'},
 ]
+
+AREAS_RESPONSABLES = [
+    {'opcion': 1, 'nombre': 'Ministerio de Educacion'},
+    {'opcion': 2, 'nombre': 'Secretaria de transporte y obras publicas'},
+    {'opcion': 3, 'nombre': 'Corporacion Buenos Aires Sur'},
+    {'opcion': 4, 'nombre': 'Instituto de la Vivienda'},
+    {'opcion': 5, 'nombre': 'Ministerio de salud'},
+    {'opcion': 6, 'nombre': 'Subsecretaria de gestion comunal'},
+    {'opcion': 7, 'nombre': 'Ministerio de cultura'},
+    {'opcion': 8, 'nombre': 'Ministerio de espacio publico e higiene urbana'},
+    {'opcion': 9, 'nombre': 'Ministerio de desarrollo humano y habitat'},
+    {'opcion': 10, 'nombre': 'Ministerio de justicia y seguridad'},
+]

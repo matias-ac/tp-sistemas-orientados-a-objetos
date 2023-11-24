@@ -35,28 +35,25 @@ def importar_dato(cvs: str, columna:list):
     except FileNotFoundError as e:
         print('error')
 
-buscar_barrios = importar_dato(DATASET, ['barrio'])
-uniques_barrios = buscar_barrios['barrio'].str.lower().drop_duplicates().to_list()
-#print(uniques_barrios)
-
 buscar_areas = importar_dato(DATASET, ['area_responsable'])
 unique_areas = buscar_areas['area_responsable'].str.lower().drop_duplicates().to_list()
 #print(unique_areas)
 
-###############################################################
-
-# para los valores correspondientes a registros de tablas relacionadas (foreign key)
-# (tipo_de_obra, entorno, area_responsable, etapa, ubicacion, adjudicacion, financiamiento), 
-# el valor ingresado debe buscarse en la tabla correspondiente mediante sentencia 
-# de búsqueda ORM, para obtener la instancia relacionada, si el valor ingresado no 
-# existe en la tabla, se le debe informar al usuario y solicitarle un nuevo ingreso por teclado.    
-
+# Enlistar opciones
 def mostrar_barrios():
     print('# Elegir numero correspondiente al barrio: ')
     for barrio in BARRIOS:
         opcion = barrio['opcion']
         nombre = barrio['nombre']
         print(f'{opcion}: {nombre}')
+
+def mostrar_areas():
+    print('# Seleccionar el area responsable: ')
+    for area in AREAS_RESPONSABLES:
+        opcion = area['opcion']
+        nombre = area['nombre']
+        print(f'{opcion}: {nombre}')
+
 
 
 def ejecutar_opcion_ingresada(opcion:int):
@@ -65,15 +62,11 @@ def ejecutar_opcion_ingresada(opcion:int):
             print('\n|=========| Iniciar nuevo proyecto |==========|')
             nombre = str(input('# Ingrese el nombre del proyecto: '))
             descripcion = str(input('# Ingrese la descripcion: '))
-            # barrio = mostrar_barrios() 
-            
-            # GestionarObraPublica.nuevo_proyecto()
-            #       ---
-            # define:
-            # etapa => PROYECTO
-            # los valores de 
-            #       tipo_de_obra, area_responsable y barrio 
-            # deben ser alguno de los existentes en la db
+            # barrio => mostrar barrios
+            # area_responsable => mostrar areas_responsables
+            # tipo_obra => mostrar tipos de obras
+            # etapa => iniciar valor en PROYECTO
+            # GestionarObraPublica.nuevo_proyecto(nombre, descripcion, barrio, area_responsable, tipo_obra)
                   
         case 2:
             print('\n|=========| Insertar nueva contratacion |==========|')
