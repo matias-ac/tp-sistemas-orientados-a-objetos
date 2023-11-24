@@ -1,6 +1,7 @@
 from obra import *
 import pandas as pd
-from constantes import DATASET
+from constantes import *
+from gestionar_obra_publica import GestionarObraPublica
 
 TEXTO_ENCABEZADO = '''
 |==========================================================|
@@ -36,11 +37,11 @@ def importar_dato(cvs: str, columna:list):
 
 buscar_barrios = importar_dato(DATASET, ['barrio'])
 uniques_barrios = buscar_barrios['barrio'].str.lower().drop_duplicates().to_list()
-print(uniques_barrios)
+#print(uniques_barrios)
 
 buscar_areas = importar_dato(DATASET, ['area_responsable'])
 unique_areas = buscar_areas['area_responsable'].str.lower().drop_duplicates().to_list()
-print(unique_areas)
+#print(unique_areas)
 
 ###############################################################
 
@@ -49,7 +50,14 @@ print(unique_areas)
 # el valor ingresado debe buscarse en la tabla correspondiente mediante sentencia 
 # de búsqueda ORM, para obtener la instancia relacionada, si el valor ingresado no 
 # existe en la tabla, se le debe informar al usuario y solicitarle un nuevo ingreso por teclado.    
-    
+
+def mostrar_barrios():
+    print('# Elegir numero correspondiente al barrio: ')
+    for barrio in BARRIOS:
+        opcion = barrio['opcion']
+        nombre = barrio['nombre']
+        print(f'{opcion}: {nombre}')
+
 
 def ejecutar_opcion_ingresada(opcion:int):
     match opcion:
@@ -57,10 +65,9 @@ def ejecutar_opcion_ingresada(opcion:int):
             print('\n|=========| Iniciar nuevo proyecto |==========|')
             nombre = str(input('# Ingrese el nombre del proyecto: '))
             descripcion = str(input('# Ingrese la descripcion: '))
-            # tipo_obra = 
-            # area_responsable =
-            # barrio = 
-            # nuevo_proyecto()
+            # barrio = mostrar_barrios() 
+            
+            # GestionarObraPublica.nuevo_proyecto()
             #       ---
             # define:
             # etapa => PROYECTO
@@ -72,7 +79,7 @@ def ejecutar_opcion_ingresada(opcion:int):
             print('\n|=========| Insertar nueva contratacion |==========|')
             # tipo_contratacion = 
             nro_contratacion = str(input('# Ingrese el numero de contratacion: '))
-            # iniciar_contratacion()
+            # GestionarObraPublica.iniciar_contratacion()
             #       ---
             # asigna
             # tipoContratacion (valor existente en la bd)
@@ -82,7 +89,7 @@ def ejecutar_opcion_ingresada(opcion:int):
             print('\n|=========| Adjudicar obra |==========|')
             # empresa =
             nro_expediente = str(input('# Ingrese el numero de expediente: '))
-            # adjudicar_obra()
+            # GestionarObraPublica.adjudicar_obra()
             #       ----
             # asigna
             # empresa (existente en la bd)
@@ -95,7 +102,7 @@ def ejecutar_opcion_ingresada(opcion:int):
             fecha_fin_inicio = str(input('# Ingrese la fecha final: '))
             # fuente_financiamiento =
             mano_obra = int(input('# Ingrese la cantidad de trabajadores: ')) 
-            # iniciar_obra()
+            # GestionarObraPublica.iniciar_obra()
             #       -------
             # asigna:
             # destacada
@@ -106,32 +113,32 @@ def ejecutar_opcion_ingresada(opcion:int):
 
         case 5:
             print('\n|=========| Actualizar porcentaje de avance |==========|')
-            # actualizar_porcentaje_obra()
+            # GestionarObraPublica.actualizar_porcentaje_obra()
             # actualiza atributo:
             # porcentaje_avance
 
         case 6:
             print('\n|=========| Incrementar plazo |==========|')
-            # incrementar_plazo()
+            # GestionarObraPublica.incrementar_plazo()
             # actualiza atributo:
             # plazo_meses
 
         case 7: 
             print('\n|=========| Incrementar mano de obra |==========|')
-            # incrementar_mano_obra()
+            # GestionarObraPublica.incrementar_mano_obra()
             # actualiza atributo:
             # mano_obra
 
         case 8:
             print('\n|=========| Finalizar una obra |==========|')
-            # finalizar_obra()
+            # GestionarObraaPublica.finalizar_obra()
             # actualiza:
             # etapa => FINALIZADA
             # porcentaje_avanza => 100
 
         case 9:
             print('\n|=========| Rescindir una obra |==========|')
-            # rescindir_obra()
+            # GestionarObraPublica.rescindir_obra()
             # actualiza:
             # etapa => RESCINDIDA
 
