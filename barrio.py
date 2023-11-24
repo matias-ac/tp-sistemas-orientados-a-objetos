@@ -4,8 +4,8 @@ from comuna import Comuna
 
 class Barrio(BaseModel):
     id = AutoField()
-    nombre = CharField(max_length=100, unique = True)
+    nombre = CharField(max_length=100)
     comuna = ForeignKeyField(Comuna,backref='barrios')
 
     class Meta:
-        db_table = 'barrios'
+        table_name = 'barrios'

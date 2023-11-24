@@ -1,3 +1,4 @@
+from base_model import BaseModel
 from adjudicacion import Adjudicacion
 from area_responsable import AreaResponsable
 from barrio import Barrio

@@ -6,4 +6,4 @@ class Etapa(BaseModel):
     nombre = CharField(max_length=100)
 
     class Meta: 
-        db_table = 'etapas'
+        table_name = 'etapas'
