@@ -53,14 +53,14 @@ def ejecutar_opcion_ingresada(opcion:int):
     match opcion:
         case 1: 
             print('\n|=========| Iniciar nuevo proyecto |==========|')
-            nombre = str(input('# Ingrese el nombre del proyecto: '))
-            descripcion = str(input('# Ingrese la descripcion: '))
-            barrio = mostrar_informacion(BARRIOS, 'al barrio seleccionado')
-            direccion = str(input('# Ingrese la direccion: '))
-            # entorno = ?????
-            area_responsable = mostrar_informacion(AREAS_RESPONSABLES, 'al area responsable')
-            tipo_obra = mostrar_informacion(TIPOS_DE_OBRAS, 'al tipo de obra')
-            # GestionarObraPublica.nuevo_proyecto(nombre, descripcion, barrio, direccion, entorno, area_responsable, tipo_obra)
+            # nombre = str(input('# Ingrese el nombre del proyecto: '))
+            # descripcion = str(input('# Ingrese la descripcion: '))
+            # barrio = mostrar_informacion(BARRIOS, 'al barrio seleccionado')
+            # direccion = str(input('# Ingrese la direccion: '))
+            # # entorno = ?????
+            # area_responsable = mostrar_informacion(AREAS_RESPONSABLES, 'al area responsable')
+            # tipo_obra = mostrar_informacion(TIPOS_DE_OBRAS, 'al tipo de obra')
+            GestionarObraPublica.nueva_obra()
                   
         case 2:
             print('\n|=========| Insertar nueva contratacion |==========|')
