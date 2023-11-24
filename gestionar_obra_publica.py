@@ -16,6 +16,7 @@ from licitacion import Licitacion
 from empresa import Empresa
 from adjudicacion import Adjudicacion
 from obra import *
+from modelo_orm import tablas
 
 class GestionarObraPublica(GestionarObra):
 
@@ -46,248 +47,35 @@ class GestionarObraPublica(GestionarObra):
     @classmethod
     def limpiar_datos(cls):
         
-        ######Tabla Comunas#####
-        #comuna
                 cls.__df.dropna(subset=['comuna'], inplace=True)
-                data_unique_comuna = list(cls.__df['comuna'].unique())
-                print(cls.__df.head())
-                print(cls.__df.count())
-                print(data_unique_comuna)
-       
-       ##################
-        
-       
-        ######Tabla Barrios#####
-        #barrio
-      
                 cls.__df.dropna(subset=['barrio'],inplace=True)
-                data_unique_barrio = list(cls.__df['barrio'].unique())
-                print(cls.__df.head())
-                print(cls.__df.count())
-                print(data_unique_barrio)
-        
-        ##################
-        
-       
-        ####Tabla Ubicacion####
-        # #direccion
                 cls.__df.dropna(subset=['direccion'],inplace=True)
-                data_unique_direccion = list(cls.__df['direccion'].unique())
-                print(cls.__df.head())
-                print(cls.__df.count())
-                print(data_unique_direccion)
-
-        ##################
-        
-
-        ####Tabla Ubicacion####
-        #entorno
                 cls.__df.dropna(subset=['entorno'],inplace=True)
-                data_unique_entorno = list(cls.__df['entorno'].unique())
-                print(cls.__df.head())
-                print(cls.__df.count())
-                print(data_unique_entorno)
-        
-        ##################
-        
-        ####Tabla Etapas####
-        #etapa
                 cls.__df.dropna(subset=['etapa'],inplace=True)
-                data_unique_etapa = list(cls.__df['etapa'].unique())
-                print(cls.__df.head())
-                print(cls.__df.count())
-                print(data_unique_etapa)
-
-        ##################
-
-       
-
-        ####Tabla Empresa####
-        #cuit contratista
                 cls.__df.dropna(subset=['cuit_contratista'],inplace=True)
-                data_unique_cuit = list(cls.__df['cuit_contratista'].unique())
-                print(cls.__df.head())
-                print(cls.__df.count())
-                print(data_unique_cuit)
-
-        #licitacion_oferta_empresa
                 cls.__df.dropna(subset=['licitacion_oferta_empresa'],inplace=True)
-                data_unique_licitacion_oferta_empresa = list(cls.__df['licitacion_oferta_empresa'].unique())
-                print(cls.__df.head())
-                print(cls.__df.count())
-                print(data_unique_licitacion_oferta_empresa)
-        
-        ##################
-       
-        ####Tabla Contratacion####        
-        #tipo contratacion
                 cls.__df.dropna(subset=['contratacion_tipo'],inplace=True)
-                data_unique_contratacion = list(cls.__df['contratacion_tipo'].unique())
-                print(cls.__df.head())
-                print(cls.__df.count())
-                print(data_unique_contratacion)
-        
-        ##################
-
-
-        ####Tabla Tipo_de_obra####   
-        #tipo obra
-
-                cls.__df.drop_duplicates(subset=['tipo'], inplace=True)
                 cls.__df.dropna(subset=['tipo'],inplace=True)
-                data_unique_tipo = list(cls.__df['tipo'].unique())
-                print(cls.__df.head())
-                print(cls.__df.count())
-                print(data_unique_tipo)
-        
-        ##################
-
-        
-        
-        ######### Tabla Obra   ######### 
-        # #destacada
-
-                cls.__df.dropna(subset=['destacada'],inplace=True)
-                data_unique_tipo = list(cls.__df['destacada'])
-                print(cls.__df.head())
-                print(cls.__df.count())
-                print(data_unique_tipo)
-
-
-        # #nombre
-
-  
+                cls.__df['destacada'].fillna('NULL', inplace=True)#lo manejo de esta manera ya que me elimino muchos registros con dropna
                 cls.__df.dropna(subset=['nombre'],inplace=True)
-                data_unique_tipo = list(cls.__df['nombre'])
-                print(cls.__df.head())
-                print(cls.__df.count())
-                print(data_unique_tipo)
-        
-        
-        # #descripcion
-            
-                cls.__df.dropna(subset=['descripcion'],inplace=True)
-                data_unique_descripcion = list(cls.__df['descripcion'])
-                print(cls.__df.head())
-                print(cls.__df.count())
-                print(data_unique_descripcion)
-        
-        # # #fecha_inicio
-            
+                cls.__df.dropna(subset=['descripcion'],inplace=True) 
                 cls.__df.dropna(subset=['fecha_inicio'],inplace=True)
-                data_unique_fecha_inicio = list(cls.__df['fecha_inicio'])
-                print(cls.__df.head())
-                print(cls.__df.count())
-                print(data_unique_fecha_inicio)
-
-
-
-        # # #fecha_fin_inicial
-          
-
                 cls.__df.dropna(subset=['fecha_fin_inicial'],inplace=True)
-                data_unique_tipo = list(cls.__df['fecha_fin_inicial'])
-                print(cls.__df.head())
-                print(cls.__df.count())
-                print(data_unique_tipo)
-
-        # # #plazo_meses
-         
-
                 cls.__df.dropna(subset=['plazo_meses'],inplace=True)
-                data_unique_plazo_meses = list(cls.__df['plazo_meses'])
-                print(cls.__df.head())
-                print(cls.__df.count())
-                print(data_unique_plazo_meses)
-
-
-        # # #porcentaje_avance
-    
-
                 cls.__df.dropna(subset=['porcentaje_avance'],inplace=True)
-                data_unique_porcentaje_avance = list(cls.__df['porcentaje_avance'])
-                print(cls.__df.head())
-                print(cls.__df.count())
-                print(data_unique_porcentaje_avance)
-
-        # #mano_obra
-    
-                cls.__df['mano_obra'].fillna('NULL', inplace=True) #ya que tiene muchos campos vacios, fillna lo utilizo para sobreescribir con la palabra NULL
-                data_unique_mano_obra = list(cls.__df['mano_obra'])
-                print(cls.__df.head())
-                print(cls.__df.count())
-                print(data_unique_mano_obra)
-
-        #############################
-
-
-
-
-        ######### Tabla areas_responsables   ######### 
-        #area_responsable
+                cls.__df['mano_obra'].fillna('NULL', inplace=True)
                 cls.__df.dropna(subset=['area_responsable'],inplace=True)
-                data_unique_area_responsable = list(cls.__df['area_responsable'].unique())
-                print(cls.__df.head())
-                print(cls.__df.count())
-                print(data_unique_area_responsable)
-        #############################
-        
-       
-        
-
-        
-        ######### Tabla adjudicaciones   ######### 
-        #monto_contrato
-
                 cls.__df.dropna(subset=['monto_contrato'],inplace=True)
-                data_unique_monto_contrato = list(cls.__df['monto_contrato'].unique())
-                print(cls.__df.head())
-                print(cls.__df.count())
-                print(data_unique_monto_contrato)
-
-        # #expediente-numero 
-
-                cls.__df.dropna(subset=['expediente-numero'],inplace=True)
-                data_unique_expediente_numero  = list(cls.__df['expediente-numero'].unique())
-                print(cls.__df.head())
-                print(cls.__df.count())
-                print(data_unique_expediente_numero)
-        #############################
-
-
-
-        ######### Tabla licitaciones   ######### 
-        #licitacion_anio y nro_contratacion
-                cls.__df['licitacion_anio'] = cls.__df['licitacion_anio']
-                cls.__df['nro_contratacion'] = cls.__df['nro_contratacion']
-                cls.__df.drop_duplicates(subset=['licitacion_anio', 'nro_contratacion'], inplace=True)
+                cls.__df['expediente-numero'].fillna('NULL', inplace=True)
                 cls.__df.dropna(subset=['licitacion_anio', 'nro_contratacion'], inplace=True)
-                data_unique_licitacion_anio = list(cls.__df['licitacion_anio'].unique())
-                data_unique_nro_contratacion = list(cls.__df['nro_contratacion'].unique())
-                print(cls.__df.head())
-                print(cls.__df.count())
-                print(data_unique_licitacion_anio)
-                print(data_unique_nro_contratacion)
-        #############################
+                cls.__df['financiamiento'].fillna('NULL', inplace=True)
 
-     
-        
-        ######### Tabla tipos_de_financiamiento   ######### 
-        #financiamiento
-                cls.__df.drop_duplicates(subset=['financiamiento'], inplace=True)
-                cls.__df.dropna(subset=['financiamiento'],inplace=True)
-                data_unique_financiamiento = list(cls.__df['financiamiento'].unique())
-                print(cls.__df.head())
-                print(cls.__df.count())
-                print(data_unique_financiamiento)
-        #############################
-            
 
 
     @classmethod
     def cargar_datos(cls):
 
-        #Comunas 
+        # Comunas 
             data_unique_comuna = list(cls.__df['comuna'].unique())
             print(data_unique_comuna)
             for elem in data_unique_comuna:
@@ -298,7 +86,7 @@ class GestionarObraPublica(GestionarObra):
                 print("Error al insertar un nuevo registro en la tabla tipos_comunas.", e)
             print("Se han persistido los tipos de transporte en la BD.")
 
-        #entorno
+        # #entorno
             data_unique_tipoFinanciamiento = list(cls.__df['entorno'].unique())
             print(data_unique_tipoFinanciamiento)
             for elem in data_unique_tipoFinanciamiento:
@@ -309,7 +97,7 @@ class GestionarObraPublica(GestionarObra):
                 print("Error al insertar un nuevo registro en la tabla tipo_Entorno.", e)
             print("Se han persistido los tipos de transporte en la BD.")
         
-        #Etapas 
+        # #Etapas 
             data_unique_Etapa = list(cls.__df['etapa'].unique())
             print(data_unique_Etapa)
             for elem in data_unique_Etapa:
@@ -320,7 +108,7 @@ class GestionarObraPublica(GestionarObra):
                 print("Error al insertar un nuevo registro en la tabla tipos_etapas.", e)
             print("Se han persistido los tipos de transporte en la BD.")    
         
-        #Tipo de Obra
+        # #Tipo de Obra
             data_unique_tipo = list(cls.__df['tipo'].unique())
             print(data_unique_tipo)
             for elem in data_unique_tipo:
@@ -331,7 +119,7 @@ class GestionarObraPublica(GestionarObra):
                 print("Error al insertar un nuevo registro en la tabla tipos_de_obra.", e)
             print("Se han persistido los tipos de transporte en la BD.")
         
-        #Area responsable
+        # #Area responsable
             data_unique_AreaResponsable = list(cls.__df['area_responsable'].unique())
             print(data_unique_AreaResponsable)
             for elem in data_unique_AreaResponsable:
@@ -342,7 +130,7 @@ class GestionarObraPublica(GestionarObra):
                 print("Error al insertar un nuevo registro en la tabla area_responsable.", e)
             print("Se han persistido los tipos de transporte en la BD.")
         
-        #Tipo de Contratacion 
+        # #Tipo de Contratacion 
             data_unique_tipoContraracion = list(cls.__df['contratacion_tipo'].unique())
             print(data_unique_tipoContraracion)
             for elem in data_unique_tipoContraracion:
@@ -353,7 +141,7 @@ class GestionarObraPublica(GestionarObra):
                 print("Error al insertar un nuevo registro en la tabla tipo_de_contratacion.", e)
             print("Se han persistido los tipos de transporte en la BD.")
         
-        #Tipo de Financiamiento 
+        # #Tipo de Financiamiento 
             data_unique_tipoFinanciamiento = list(cls.__df['financiamiento'].unique())
             print(data_unique_tipoFinanciamiento)
             for elem in data_unique_tipoFinanciamiento:
@@ -364,7 +152,7 @@ class GestionarObraPublica(GestionarObra):
                 print("Error al insertar un nuevo registro en la tabla tipos_financimaiento.", e)
             print("Se han persistido los tipos de transporte en la BD.")
 
-        #Barrios
+        # #Barrios
             data_unique_barrios = list(cls.__df['barrio'].unique())
             for elem in data_unique_barrios:
                 print("Elemento:", elem)
@@ -381,7 +169,7 @@ class GestionarObraPublica(GestionarObra):
                 except sqlite3.IntegrityError as e:
                     print(f"Error al insertar el barrio {elem} en la tabla Barrios. {e}")
         
-        #direccion
+        # #direccion
             data_unique_direccion = list(cls.__df['direccion'].unique())
             for elem in data_unique_direccion:
                 print("Elemento:", elem)
@@ -399,73 +187,104 @@ class GestionarObraPublica(GestionarObra):
                     print(f"Error al insertar la direccion {elem} en la tabla Ubicacion. {e}")
         
         
-        # #licitaciones
-                data_unique_licitacion = cls.__df[['licitacion_anio', 'nro_contratacion']].drop_duplicates()
-                for index, row in data_unique_licitacion.iterrows():
-                        licitacion_anio = row['licitacion_anio']
-                        nro_contratacion = row['nro_contratacion']
-                        print(f"Licitación año: {licitacion_anio}, Nro contratación: {nro_contratacion}")
+        #licitaciones
+            data_unique_licitacion = cls.__df[['licitacion_anio', 'nro_contratacion']].drop_duplicates()
+
+            for index, row in data_unique_licitacion.iterrows():
+                licitacion_anio = row['licitacion_anio']
+                nro_contratacion = row['nro_contratacion']
+                print(f"Licitación año: {licitacion_anio}, Nro contratación: {nro_contratacion}")
+
+                try:
+                    # Obtener el primer número de TipoDeContratación asociado a 'licitacion_anio' y 'nro_contratacion'
+                    filtro_licitacion = (cls.__df['licitacion_anio'] == licitacion_anio) & (cls.__df['nro_contratacion'] == nro_contratacion)
+
+                    if not cls.__df.loc[filtro_licitacion, 'contratacion_tipo'].empty:
+                        primer_numero_contratacion = cls.__df.loc[filtro_licitacion, 'contratacion_tipo'].iloc[0]
+
                         try:
-                                # Obtener el primer numero de TipoDeContratacion asociado a 'licitacion_anio' y 'nro_contratacion'
-                                filtro_licitacion = (cls.__df['licitacion_anio'] == licitacion_anio) & (cls.__df['nro_contratacion'] == nro_contratacion)
-                                if not cls.__df.loc[filtro_licitacion, 'contratacion_tipo'].empty:
-                                        primer_numero_contratacion = cls.__df.loc[filtro_licitacion, 'contratacion_tipo'].iloc[0]
-                                        try:
-                                                # Buscar el Tipo de Contratación en la tabla TipoDeContratacion
-                                                tipo_contratacion = TipoDeContratacion.get(TipoDeContratacion.nombre == primer_numero_contratacion)
+                            # Buscar el Tipo de Contratación en la tabla TipoDeContratacion
+                            tipo_contratacion = TipoDeContratacion.get(TipoDeContratacion.nombre == primer_numero_contratacion)
 
-                                                # Crear un nuevo registro en la tabla Licitacion con el tipo_contratacion asociado
-                                                Licitacion.create(
-                                                        tipo_contratacion=tipo_contratacion,
-                                                        nro_contratacion=nro_contratacion,
-                                                        anio=licitacion_anio
-                                                        )
-                                                
-                                                print(f"Para Licitación Anio: {licitacion_anio}, Nro de Contratación: {nro_contratacion}, se ha creado una nueva instancia de Licitacion.")
-                                                        
-                                        except TipoDeContratacion.DoesNotExist:
-                                                        print(f"No se encontró el tipo de contratación: {primer_numero_contratacion}")
-                                        except sqlite3.IntegrityError as e:
-                                                        print(f"Error al insertar una nueva licitación en la tabla licitaciones. {e}")
-                                        else:
-                                                        print("El DataFrame después de aplicar el filtro está vacío. No se puede acceder al primer elemento.")
+                            # Obtener o crear la instancia de Licitacion con el tipo_contratacion asociado
+                            licitacion, created = Licitacion.get_or_create(
+                                tipo_contratacion=tipo_contratacion,
+                                nro_contratacion=nro_contratacion,
+                                anio=licitacion_anio
+                            )
 
-                        except Licitacion.DoesNotExist:
-                                        print("Error: No se encontró la licitación con el año y número de contratación proporcionados.")
+                            if created:
+                                print(f"Licitación Anio: {licitacion_anio}, Nro de Contratación: {nro_contratacion}, Se han creado agregado como registro en la tabla de Licitacion.")
+                            else:
+                                print(f"La Licitación con Anio: {licitacion_anio}, Nro de Contratación: {nro_contratacion} ya existe.")
+                                
+                        except TipoDeContratacion.DoesNotExist:
+                            print(f"No se encontró el tipo de contratación: {primer_numero_contratacion}")
 
-                        print("Se han persistido los datos en la BD.")
+                except Licitacion.DoesNotExist:
+                    # Si no existe, imprimir un mensaje indicando que no se crea una nueva instancia
+                    print(f"No se encontró la licitación con el año y número de contratación proporcionados.")
+                    
+                except IntegrityError as e:
+                    # Si hay una violación de integridad (por ejemplo, clave única), manejarlo según tus necesidades
+                    print(f"Error de integridad: {e}")
+
+                except Exception as e:
+                    print(f"Error: {e}")
+
+            print("Se han persistido los datos en la BD.")
+                                                                    
+                            
+                              
          
-        #empresas
-                data_unique_cuit = list(cls.__df['cuit_contratista'].unique())
-                data_unique_razon_social = list(cls.__df['licitacion_oferta_empresa'].unique())
-                for cuit, razon_social in zip(data_unique_cuit, data_unique_razon_social):
-                        print(f"Cuit: {cuit}, Razon Social: {razon_social}")
-                        try:
-                              Empresa.create(cuit=cuit, razon_social=razon_social) 
-                        except sqlite3.IntegrityError as e:
-                              print("Error al insertar un nuevo registro en la tabla Empresas.", e)            
-                print("Se han persistido los tipos de transporte en la BD.")                        
+        # #empresas
+            data_unique_cuit = list(cls.__df['cuit_contratista'].unique())
+            data_unique_razon_social = list(cls.__df['licitacion_oferta_empresa'])
+
+            for cuits, razon_sociales in zip(data_unique_cuit, data_unique_razon_social):
+                print(f"Cuit: {cuits}, Razon Social: {razon_sociales}")
+
+                try:
+                    empresa, created = Empresa.get_or_create(razon_social=razon_sociales, defaults={'cuit': cuits})
+                    if created:
+                        print("Empresa creada correctamente.")
+                    else:
+                        print(f"La empresa con Razon Social: {razon_sociales} ya existe. Actualizando información si es necesario.")
+                        # Puedes agregar aquí la lógica para actualizar otros campos si es necesario
+                except IntegrityError as e:
+                    print("Error al insertar o actualizar un registro en la tabla Empresas.", e)
+
+            print("Se han persistido los datos en la BD.")                
        
         
-        #adjudicaciones
-                data_unique_monto_contrato = list(cls.__df['monto_contrato'].unique())
-                data_unique_expediente_numero = list(cls.__df['expediente-numero'].unique())
+        # # #adjudicaciones
+            data_unique_monto_contrato = list(cls.__df['monto_contrato'].unique())
+            data_unique_expediente_numero = list(cls.__df['expediente-numero'].unique())
 
-                for monto_contratos, expediente_numeros in zip(data_unique_monto_contrato, data_unique_expediente_numero):
+            for monto_contratos, expediente_numeros in zip(data_unique_monto_contrato, data_unique_expediente_numero):
                         print(f"Monto Contrato: {monto_contratos}, Expediente Numero: {expediente_numeros}")
 
                         try:
                                 # Obtener el primer numero de empresa_id asociado a 'monto_contrato' y 'expediente_numero'
-                                empresa_cuit = cls.__df.loc[(cls.__df['monto_contrato'] == monto_contratos) & (cls.__df['expediente-numero'] == expediente_numeros), 'cuit_contratista'].iloc[0]
+                                filtro_empresa = (cls.__df['monto_contrato'] == monto_contratos) & (cls.__df['expediente-numero'] == expediente_numeros)
+
+                                if not cls.__df.loc[filtro_empresa, 'cuit_contratista'].empty:
+                                        empresa_cuit = cls.__df.loc[filtro_empresa, 'cuit_contratista'].iloc[0]
 
                                 # Verificar que el CUIT sea válido
                                 if pd.notna(empresa_cuit):
                                         empresas = Empresa.get(Empresa.cuit == empresa_cuit)
 
                                         # Obtener el primer numero de licitacion_id asociado a 'monto_contrato' y 'expediente_numero'
-                                        licitacion_anio = cls.__df.loc[(cls.__df['monto_contrato'] == monto_contratos) & (cls.__df['expediente-numero'] == expediente_numeros), 'licitacion_anio'].iloc[0]
-                                        nro_contratacion = cls.__df.loc[(cls.__df['monto_contrato'] == monto_contratos) & (cls.__df['expediente-numero'] == expediente_numeros), 'nro_contratacion'].iloc[0]
+                                        filtro_licitacion = (cls.__df['monto_contrato'] == monto_contratos) & (cls.__df['expediente-numero'] == expediente_numeros)
 
+                                        if not cls.__df.loc[filtro_licitacion, 'licitacion_anio'].empty:
+                                                licitacion_anio = cls.__df.loc[filtro_licitacion, 'licitacion_anio'].iloc[0]                               
+                                        
+                                        filtro_contratacion = (cls.__df['monto_contrato'] == monto_contratos) & (cls.__df['expediente-numero'] == expediente_numeros)
+
+                                        if not cls.__df.loc[filtro_contratacion, 'nro_contratacion'].empty:
+                                                nro_contratacion = cls.__df.loc[filtro_contratacion, 'nro_contratacion'].iloc[0]
                                         try:
                                                 licitaciones = Licitacion.get(Licitacion.anio == licitacion_anio, Licitacion.nro_contratacion == nro_contratacion)
 
@@ -477,7 +296,7 @@ class GestionarObraPublica(GestionarObra):
                                                 expediente_numero=expediente_numeros
                                                 )
 
-                                                print("Se ha creado una nueva instancia de Adjudicacion.")
+                                                print("Se ha creado agregado un registro en la tabla Adjudicacion.")
                                         except Licitacion.DoesNotExist:
                                                 print(f"No se encontró la licitación con el año {licitacion_anio} y el número de contratación {nro_contratacion}.")
                                         except sqlite3.IntegrityError as e:
@@ -489,8 +308,8 @@ class GestionarObraPublica(GestionarObra):
 
                         print("Se han persistido los datos en la BD.")
 
-        #obra
-                for index, row in cls.__df.iterrows():
+        # # #obra
+            for index, row in cls.__df.iterrows():
                                 try:
                                         # Obttengo de las FK las coincidencias con el Dataframe
                                         tipo_de_obra, _ = TipoDeObra.get_or_create(nombre=row['tipo'])
@@ -512,7 +331,7 @@ class GestionarObraPublica(GestionarObra):
                                         nro_contratacion = row['nro_contratacion']
                                         print(f"Índice: {index}, Año de licitación: {licitacion_anio}, Número de contratación: {nro_contratacion}")
 
-                                        # Obtener el primer número de licitacion_id asociado a 'monto_contrato' y 'expediente_numero'
+                                        # trato el primer número de licitacion_id y nro_contratacion asociado a 'monto_contrato' y 'expediente_numero'
                                         try:
                                                 licitacion_anio = cls.__df.loc[(cls.__df['monto_contrato'] == monto_contratos) & (cls.__df['expediente-numero'] == expediente_numero), 'licitacion_anio'].iloc[0]
                                                 nro_contratacion = cls.__df.loc[(cls.__df['monto_contrato'] == monto_contratos) & (cls.__df['expediente-numero'] == expediente_numero), 'nro_contratacion'].iloc[0]
@@ -539,7 +358,7 @@ class GestionarObraPublica(GestionarObra):
                                                         nombre_barrio = row['barrio']
                                                         ubicacion, _ = Ubicacion.get_or_create(direccion=numero_direccion, barrio=nombre_barrio)
 
-                                                        # Validar existencia de registros relacionados
+                                                        # Valido existencia de registros relacionados
                                                         if not tipo_de_obra or not entorno or not area_responsable or not etapa or not ubicacion or not adjudicacion or not financiamiento:
                                                                 print("Error: Al menos una instancia relacionada no existe.")
                                                                 continue
@@ -589,7 +408,8 @@ class GestionarObraPublica(GestionarObra):
                         print('No existe el dataframe.')
 
 
-# GestionarObraPublica()
-# GestionarObraPublica.extraer_datos(DATASET,COLUMNAS_ELEGIDAS)
-# GestionarObraPublica.limpiar_datos()
-# GestionarObraPublica.cargar_datos()
+GestionarObraPublica.conectar_db()
+GestionarObraPublica.mapear_orm(tablas)
+GestionarObraPublica.extraer_datos(DATASET,COLUMNAS_ELEGIDAS)
+GestionarObraPublica.limpiar_datos()
+GestionarObraPublica.cargar_datos()
