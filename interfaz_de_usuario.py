@@ -1,0 +1,129 @@
+from obra import *
+import pandas as pd
+from constantes import *
+from gestionar_obra_publica import GestionarObraPublica
+
+TEXTO_ENCABEZADO = '''
+|==========================================================|
+|---------------| BASE DE DATOS: OBRAS     |---------------|
+|==========================================================|
+'''
+
+TEXTO_OPCIONES = '''
+|==========================================================|
+|-----------------| Opciones disponibles |-----------------|
+|----------------------------------------------------------|
+| - Opción 1: Nuevo proyecto                               |
+| - Opción 2: Iniciar contratación                         |
+| - Opción 3: Adjudicar obra                               |
+| - Opción 4: Iniciar obra                                 |
+| - Opción 5: Actualizar porcentaje avance                 |
+| - Opción 6: Incrementar plazo                            |
+| - Opción 7: Incrementar mano obra                        |
+| - Opción 8: Finalizar obra                               |
+| - Opción 9: Rescindir obra                               |
+|----------------------------------------------------------|
+'''
+
+ERROR_GENERICO = '# Operación fallida, intente nuevamente'
+
+# funcion importar datos para mostrar las opciones al usuario como estan en la tabla 
+def importar_dato(cvs: str, columna:list):
+    try: 
+        df = pd.read_csv(cvs, usecols=columna)
+        return df
+    except FileNotFoundError as e:
+        print('error')
+
+#buscar_areas = importar_dato(DATASET, ['area_responsable'])
+#unique_areas = buscar_areas['area_responsable'].str.lower().drop_duplicates().to_list()
+#print(unique_areas)
+
+# Enlistar opciones
+def mostrar_informacion(LIST, text:str):
+    print('# Ingrese el numero que corresponda', text)
+    for item in LIST:
+        opcion = item['opcion']
+        nombre = item['nombre']
+        print(f'{opcion}: {nombre}')
+    opcion_elegida = int(input(f'Opcion: '))
+    return opcion_elegida
+
+def ejecutar_opcion_ingresada(opcion:int):
+    match opcion:
+        case 1: 
+            print('\n|=========| Iniciar nuevo proyecto |==========|')
+            nombre = str(input('# Ingrese el nombre del proyecto: '))
+            descripcion = str(input('# Ingrese la descripcion: '))
+            barrio = mostrar_informacion(BARRIOS, 'al barrio seleccionado')
+            direccion = str(input('# Ingrese la direccion: '))
+            # entorno = ?????
+            area_responsable = mostrar_informacion(AREAS_RESPONSABLES, 'al area responsable')
+            tipo_obra = mostrar_informacion(TIPOS_DE_OBRAS, 'al tipo de obra')
+            # GestionarObraPublica.nuevo_proyecto(nombre, descripcion, barrio, direccion, entorno, area_responsable, tipo_obra)
+                  
+        case 2:
+            print('\n|=========| Insertar nueva contratacion |==========|')
+            tipo_contratacion = mostrar_informacion(TIPO_CONTRATACION, 'al tipo de contratacion')
+            nro_contratacion = str(input('# Ingrese el numero de contratacion: '))
+            # GestionarObraPublica.iniciar_contratacion()
+
+        case 3: 
+            print('\n|=========| Adjudicar obra |==========|')
+            # empresa = 
+            nro_expediente = str(input('# Ingrese el numero de expediente: '))
+            # GestionarObraPublica.adjudicar_obra()
+
+
+        case 4: 
+            print('\n|=========| Iniciar obra |==========|')
+            destacada = str(input('# Es destacada? *Ingrese SI o NO* '))
+            fecha_inicio = str(input('# Ingrese la fecha de inicio: '))
+            fecha_fin_inicio = str(input('# Ingrese la fecha final: '))
+            # fuente_financiamiento =
+            mano_obra = int(input('# Ingrese la cantidad de trabajadores: ')) 
+            # GestionarObraPublica.iniciar_obra()
+
+        case 5:
+            print('\n|=========| Actualizar porcentaje de avance |==========|')
+            # GestionarObraPublica.actualizar_porcentaje_obra()
+            # actualiza atributo:
+            # porcentaje_avance
+
+        case 6:
+            print('\n|=========| Incrementar plazo |==========|')
+            # GestionarObraPublica.incrementar_plazo()
+            # actualiza atributo:
+            # plazo_meses
+
+        case 7: 
+            print('\n|=========| Incrementar mano de obra |==========|')
+            # GestionarObraPublica.incrementar_mano_obra()
+            # actualiza atributo:
+            # mano_obra
+
+        case 8:
+            print('\n|=========| Finalizar una obra |==========|')
+            # GestionarObraaPublica.finalizar_obra()
+            # actualiza:
+            # etapa => FINALIZADA
+            # porcentaje_avanza => 100
+
+        case 9:
+            print('\n|=========| Rescindir una obra |==========|')
+            # GestionarObraPublica.rescindir_obra()
+            # actualiza:
+            # etapa => RESCINDIDA
+
+def ejecutar_programa():
+    print(TEXTO_ENCABEZADO)
+    print(TEXTO_OPCIONES)
+
+    try:
+        print('\n|============| Ingresar una opción del 1 al 9 |============|')
+        opcion_ingresada = int(input('# Opcion a ingresar: '))
+        ejecutar_opcion_ingresada(opcion_ingresada)
+    except ValueError:
+        print('# Opción invalida')
+
+ejecutar_programa()
