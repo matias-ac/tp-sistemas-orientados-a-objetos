@@ -33,6 +33,11 @@ class Obra(BaseModel):
     class Meta:
         table_name = 'obras'
 
+    def ver_todas_las_obras():
+        obras = Obra.select(Obra.nombre)
+        for obra in obras:
+            print(obra.nombre)
+
     def nuevo_proyecto(
         nombre: str, 
         descripcion: str, 
