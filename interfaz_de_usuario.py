@@ -41,7 +41,7 @@ def importar_dato(cvs: str, columna:list):
 
 # Enlistar opciones
 def mostrar_informacion(LIST, text:str):
-    print('# Ingrese el numero que corresponda ', text)
+    print('# Ingrese el numero que corresponda', text)
     for item in LIST:
         opcion = item['opcion']
         nombre = item['nombre']
@@ -116,8 +116,8 @@ def ejecutar_opcion_ingresada(opcion:int):
             # etapa => RESCINDIDA
 
 def ejecutar_programa():
-    # print(TEXTO_ENCABEZADO)
-    # print(TEXTO_OPCIONES)
+    print(TEXTO_ENCABEZADO)
+    print(TEXTO_OPCIONES)
 
     try:
         print('\n|============| Ingresar una opción del 1 al 9 |============|')
