@@ -92,3 +92,8 @@ def quitar_nan_columna(dataframe: pd.DataFrame):
 # df = data_actualizada
 # df.drop(df[df['comuna'].compare])
 # print(df)
+
+
+prueba = importar_datos_csv_columnas(DATASET)
+unicos = prueba['entorno'].str.lower().drop_duplicates()
+print(unicos)

@@ -1,7 +1,7 @@
 import pandas as pd
 import bd as base_datos
 from gestionar_obra import GestionarObra
-from modelo_orm import Obra
+from modelo_orm import *
 
 class GestionarObraPublica(GestionarObra):
 
@@ -48,12 +48,24 @@ class GestionarObraPublica(GestionarObra):
         raise 'ERROR: cargar_datos no implementado'
 
     @classmethod
-    def nueva_obra(cls):
-        # tiene que crear nuevas instancias de Obra
-        nueva_obra = Obra
-        nueva_obra.nuevo_proyecto()
-
-        #raise 'ERROR: nueva_obra no implementado'
+    def nueva_obra(
+        cls, 
+        nombre: str, 
+        descripcion: str, 
+        tipo_de_obra: TipoDeObra,
+        entorno: Entorno,
+        area_responsable: AreaResponsable,
+        ubicacion: Ubicacion
+        ):
+            nueva_obra = Obra.nuevo_proyecto(
+                nombre=nombre, 
+                descripcion=descripcion,
+                tipo_de_obra = tipo_de_obra,
+                entorno=entorno,
+                area_responsable=area_responsable,
+                ubicacion=ubicacion
+                )
+            nueva_obra.save()
 
     @classmethod
     def obtener_indicadores(cls):

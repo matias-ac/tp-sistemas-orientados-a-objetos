@@ -1,4 +1,5 @@
 from peewee import *
+#from modelo_orm import *
 from base_model import BaseModel
 from tipo_de_obra import TipoDeObra
 from entorno import Entorno
@@ -14,7 +15,7 @@ class Obra(BaseModel):
     descripcion = CharField(max_length=500)
     mano_obra = IntegerField(default=0)
     porcentaje_avance = FloatField(default=0)
-    destacada = BooleanField(default='Sin definir')
+    destacada = BooleanField(default=False)
     tipo_de_obra = ForeignKeyField(TipoDeObra,backref='obras')
     fecha_inicio = CharField(default='Sin definir') # Ver de usar tipo de dato Date
     fecha_fin_inicial = CharField(default='Sin definir') # Mismo caso fecha_inicio
@@ -29,10 +30,26 @@ class Obra(BaseModel):
     class Meta:
         db_table = 'obras'
 
-    def nuevo_proyecto(self):
-        # se inicia en etapa 'proyecto' --> debe asignar un nuevo valor a tabla 'etapas'
-        # seria una nueva licitacion
-        pass
+    def nuevo_proyecto(
+        nombre: str, 
+        descripcion: str, 
+        tipo_de_obra: TipoDeObra,
+        entorno: Entorno,
+        area_responsable: AreaResponsable,
+        ubicacion: Ubicacion
+        ):
+            print('ADENTRO DEL METODO')
+            etapa_inicial = Etapa.select().where(Etapa.id == 1).first()        
+            nuevo_proyecto = Obra(
+                nombre = nombre, 
+                descripcion = descripcion,
+                tipo_de_obra = tipo_de_obra,
+                entorno = entorno,
+                area_responsable = area_responsable,
+                ubicacion = ubicacion,
+                etapa=etapa_inicial
+                )
+            return nuevo_proyecto
 
     def iniciar_contratacion(self):
         # debe asignar tipo_contratacion y nro_contratacion
