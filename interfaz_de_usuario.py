@@ -35,9 +35,15 @@ def importar_dato(cvs: str, columna:list):
     except FileNotFoundError as e:
         print('error')
 
-buscar_areas = importar_dato(DATASET, ['area_responsable'])
-unique_areas = buscar_areas['area_responsable'].str.lower().drop_duplicates().to_list()
+#buscar_areas = importar_dato(DATASET, ['area_responsable'])
+#unique_areas = buscar_areas['area_responsable'].str.lower().drop_duplicates().to_list()
 #print(unique_areas)
+
+buscar_tipo_contratacion = importar_dato(DATASET, ['contratacion_tipo'])
+unicos = buscar_tipo_contratacion['contratacion_tipo'].str.lower().drop_duplicates().to_list()
+print(unicos)
+
+# -----------------------------------
 
 # Enlistar opciones
 def mostrar_informacion(LIST, text:str):
@@ -50,6 +56,7 @@ def mostrar_informacion(LIST, text:str):
 #mostrar_informacion(BARRIOS, 'el numero que corresponda al barrio seleccionado')
 #mostrar_informacion(AREAS_RESPONSABLES, 'el numero que corresponda al area responsable')
 #mostrar_informacion(TIPOS_DE_OBRAS, 'el numero que corresponda al tipo de obra')
+mostrar_informacion(TIPO_CONTRATACION, 'el numero correspondiente al tipo de contratacion')
 
 def ejecutar_opcion_ingresada(opcion:int):
     match opcion:

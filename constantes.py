@@ -134,3 +134,17 @@ TIPOS_DE_OBRAS = [
     {'opcion': 10, 'nombre': 'Instalaciones'},
     {'opcion': 11, 'nombre': 'Ingenieria'},
 ]
+
+TIPO_CONTRATACION = [
+    {'opcion': 1, 'nombre': 'Licitacion publica'},
+    {'opcion': 2, 'nombre': 'Contratacion directa'},
+    {'opcion': 3, 'nombre': 'Licitacion privada'},
+    {'opcion': 4, 'nombre': 'Licitacion privada de obra menor'},
+    {'opcion': 5, 'nombre': 'Obra menor'},
+    {'opcion': 6, 'nombre': 'Sin efecto'},
+    {'opcion': 7, 'nombre': 'Contratacion mantenimiento'},
+    {'opcion': 8, 'nombre': 'Contratacion de varias empresas'},
+    {'opcion': 9, 'nombre': 'Convenio'},
+    {'opcion': 10, 'nombre': 'Obra de emergencia'},
+    {'opcion': 11, 'nombre': 'Donacion'},
+]
