@@ -26,40 +26,21 @@ TEXTO_OPCIONES = '''
 
 ERROR_GENERICO = '# Operación fallida, intente nuevamente'
 
-# funciones para buscar las opciones que puede ingresar el usuario
-def importar_barrios(csv: str):
-    try:
-        df = pd.read_csv(csv, usecols=['barrio'])
-        return df
-    except FileNotFoundError as e:
-        print('error')
-
-barrios = importar_barrios(DATASET)
-unique_barrios = barrios['barrio'].str.lower().drop_duplicates().tolist()
-#print(unique_barrios)
-
-def importar_areas_responsables(cvs: str):
+# funcion importar datos para mostrar las opciones al usuario como estan en la tabla 
+def importar_dato(cvs: str, columna:list):
     try: 
-        df = pd.read_csv(cvs, usecols=['area_responsable'])
+        df = pd.read_csv(cvs, usecols=columna)
         return df
     except FileNotFoundError as e:
         print('error')
 
-areas = importar_areas_responsables(DATASET)
-unique_areas = areas['area_responsable'].str.lower().drop_duplicates().to_list()
-#print(unique_areas)
+buscar_barrios = importar_dato(DATASET, ['barrio'])
+uniques_barrios = buscar_barrios['barrio'].str.lower().drop_duplicates().to_list()
+print(uniques_barrios)
 
-def importar_tipos_obras(cvs: str):
-    try:
-        df = pd.read_csv(cvs, usecols=['tipo'])
-        return df
-    except FileNotFoundError as e:
-        print('error')
-
-tipos = importar_tipos_obras(DATASET)
-unique_tipos = tipos['tipo'].str.lower().drop_duplicates().to_list()
-#print(unique_tipos)
-
+buscar_areas = importar_dato(DATASET, ['area_responsable'])
+unique_areas = buscar_areas['area_responsable'].str.lower().drop_duplicates().to_list()
+print(unique_areas)
 
 ###############################################################
 
