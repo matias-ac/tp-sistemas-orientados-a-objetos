@@ -39,24 +39,15 @@ def importar_dato(cvs: str, columna:list):
 #unique_areas = buscar_areas['area_responsable'].str.lower().drop_duplicates().to_list()
 #print(unique_areas)
 
-buscar_tipo_contratacion = importar_dato(DATASET, ['contratacion_tipo'])
-unicos = buscar_tipo_contratacion['contratacion_tipo'].str.lower().drop_duplicates().to_list()
-print(unicos)
-
-# -----------------------------------
-
 # Enlistar opciones
 def mostrar_informacion(LIST, text:str):
-    print('# Ingrese', text)
+    print('# Ingrese el numero que corresponda ', text)
     for item in LIST:
         opcion = item['opcion']
         nombre = item['nombre']
         print(f'{opcion}: {nombre}')
-
-#mostrar_informacion(BARRIOS, 'el numero que corresponda al barrio seleccionado')
-#mostrar_informacion(AREAS_RESPONSABLES, 'el numero que corresponda al area responsable')
-#mostrar_informacion(TIPOS_DE_OBRAS, 'el numero que corresponda al tipo de obra')
-mostrar_informacion(TIPO_CONTRATACION, 'el numero correspondiente al tipo de contratacion')
+    opcion_elegida = int(input(f'Opcion: '))
+    return opcion_elegida
 
 def ejecutar_opcion_ingresada(opcion:int):
     match opcion:
@@ -64,33 +55,25 @@ def ejecutar_opcion_ingresada(opcion:int):
             print('\n|=========| Iniciar nuevo proyecto |==========|')
             nombre = str(input('# Ingrese el nombre del proyecto: '))
             descripcion = str(input('# Ingrese la descripcion: '))
+            barrio = mostrar_informacion(BARRIOS, 'al barrio seleccionado')
             direccion = str(input('# Ingrese la direccion: '))
             # entorno = ?????
-            # barrio => mostrar barrios
-            # area_responsable => mostrar areas_responsables
-            # tipo_obra => mostrar tipos de obras
-            # etapa => iniciar valor en PROYECTO
-            # GestionarObraPublica.nuevo_proyecto(nombre, descripcion, barrio, area_responsable, tipo_obra)
+            area_responsable = mostrar_informacion(AREAS_RESPONSABLES, 'al area responsable')
+            tipo_obra = mostrar_informacion(TIPOS_DE_OBRAS, 'al tipo de obra')
+            # GestionarObraPublica.nuevo_proyecto(nombre, descripcion, barrio, direccion, entorno, area_responsable, tipo_obra)
                   
         case 2:
             print('\n|=========| Insertar nueva contratacion |==========|')
-            # tipo_contratacion = 
+            tipo_contratacion = mostrar_informacion(TIPO_CONTRATACION, 'al tipo de contratacion')
             nro_contratacion = str(input('# Ingrese el numero de contratacion: '))
             # GestionarObraPublica.iniciar_contratacion()
-            #       ---
-            # asigna
-            # tipoContratacion (valor existente en la bd)
-            # nro_contratacion
 
         case 3: 
             print('\n|=========| Adjudicar obra |==========|')
-            # empresa =
+            # empresa = 
             nro_expediente = str(input('# Ingrese el numero de expediente: '))
             # GestionarObraPublica.adjudicar_obra()
-            #       ----
-            # asigna
-            # empresa (existente en la bd)
-            # nro_expediente
+
 
         case 4: 
             print('\n|=========| Iniciar obra |==========|')
@@ -100,13 +83,6 @@ def ejecutar_opcion_ingresada(opcion:int):
             # fuente_financiamiento =
             mano_obra = int(input('# Ingrese la cantidad de trabajadores: ')) 
             # GestionarObraPublica.iniciar_obra()
-            #       -------
-            # asigna:
-            # destacada
-            # fecha_inicio
-            # fecha_fin_inicio
-            # fuente_financiamiento (existente en la bd)
-            # mano_obra
 
         case 5:
             print('\n|=========| Actualizar porcentaje de avance |==========|')
