@@ -40,21 +40,16 @@ unique_areas = buscar_areas['area_responsable'].str.lower().drop_duplicates().to
 #print(unique_areas)
 
 # Enlistar opciones
-def mostrar_barrios():
-    print('# Elegir numero correspondiente al barrio: ')
-    for barrio in BARRIOS:
-        opcion = barrio['opcion']
-        nombre = barrio['nombre']
+def mostrar_informacion(LIST, text:str):
+    print('# Ingrese', text)
+    for item in LIST:
+        opcion = item['opcion']
+        nombre = item['nombre']
         print(f'{opcion}: {nombre}')
 
-def mostrar_areas():
-    print('# Seleccionar el area responsable: ')
-    for area in AREAS_RESPONSABLES:
-        opcion = area['opcion']
-        nombre = area['nombre']
-        print(f'{opcion}: {nombre}')
-
-
+#mostrar_informacion(BARRIOS, 'el numero que corresponda al barrio seleccionado')
+#mostrar_informacion(AREAS_RESPONSABLES, 'el numero que corresponda al area responsable')
+#mostrar_informacion(TIPOS_DE_OBRAS, 'el numero que corresponda al tipo de obra')
 
 def ejecutar_opcion_ingresada(opcion:int):
     match opcion:
@@ -62,6 +57,8 @@ def ejecutar_opcion_ingresada(opcion:int):
             print('\n|=========| Iniciar nuevo proyecto |==========|')
             nombre = str(input('# Ingrese el nombre del proyecto: '))
             descripcion = str(input('# Ingrese la descripcion: '))
+            direccion = str(input('# Ingrese la direccion: '))
+            # entorno = ?????
             # barrio => mostrar barrios
             # area_responsable => mostrar areas_responsables
             # tipo_obra => mostrar tipos de obras

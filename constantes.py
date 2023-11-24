@@ -119,3 +119,18 @@ AREAS_RESPONSABLES = [
     {'opcion': 9, 'nombre': 'Ministerio de desarrollo humano y habitat'},
     {'opcion': 10, 'nombre': 'Ministerio de justicia y seguridad'},
 ]
+
+# VER 
+TIPOS_DE_OBRAS = [
+    {'opcion': 1, 'nombre': 'Escuelas'},
+    {'opcion': 2, 'nombre': 'Espacio publico'},
+    {'opcion': 3, 'nombre': 'Vivienda'},
+    {'opcion': 4, 'nombre': 'Hidraulica e infraestructura'},
+    {'opcion': 5, 'nombre': 'Arquitectura'},
+    {'opcion': 6, 'nombre': 'Transporte'},
+    {'opcion': 7, 'nombre': 'Salud'},
+    {'opcion': 8, 'nombre': 'Vivienda nueva'},
+    {'opcion': 9, 'nombre': 'Infraestructura'},
+    {'opcion': 10, 'nombre': 'Instalaciones'},
+    {'opcion': 11, 'nombre': 'Ingenieria'},
+]
