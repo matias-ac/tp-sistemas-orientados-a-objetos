@@ -1,5 +1,4 @@
 from peewee import *
-#from modelo_orm import *
 from base_model import BaseModel
 from tipo_de_obra import TipoDeObra
 from entorno import Entorno
@@ -40,16 +39,15 @@ class Obra(BaseModel):
         ):
             print('ADENTRO DEL METODO')
             etapa_inicial = Etapa.select().where(Etapa.id == 1).first()        
-            nuevo_proyecto = Obra(
+            return Obra(
                 nombre = nombre, 
                 descripcion = descripcion,
                 tipo_de_obra = tipo_de_obra,
                 entorno = entorno,
                 area_responsable = area_responsable,
                 ubicacion = ubicacion,
-                etapa=etapa_inicial
+                etapa = etapa_inicial
                 )
-            return nuevo_proyecto
 
     def iniciar_contratacion(self):
         # debe asignar tipo_contratacion y nro_contratacion

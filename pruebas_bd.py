@@ -73,8 +73,8 @@ if False:
 
 # interacción de uso para el menú
 # llamada al método funciona correctamente
-nombre_elegido = 'Saladix'
-descripcion_elegida = 'Calabresa'
+nombre_elegido = 'Plaza para gatitos'
+descripcion_elegida = 'Proyecto de plaza para gatitos'
 tipo_elegido = TipoDeObra.select().where(TipoDeObra.id == 1).first()
 entorno_elegido = Entorno.select().where(Entorno.id == 1).first()
 area_responsable_elegida = AreaResponsable.select().where(AreaResponsable.id == 3).first()
