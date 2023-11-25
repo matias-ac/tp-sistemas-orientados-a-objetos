@@ -10,6 +10,12 @@
 **Ciclo Lectivo**: 2do Cuatrimestre 2023  
 **Fecha de entrega**: jueves 23 de Noviembre de 2023  
 
+###
+
+Para ejecutar este repositorio:
+
+
+
 ### Tema
 
 Sistema de gestión de obras públicas con manejo de POO, importación de datasets desde un archivo csv y persistencia de objetos con ORM Peewee en una base de datos SQLite.
