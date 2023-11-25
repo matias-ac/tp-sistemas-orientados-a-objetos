@@ -176,4 +176,4 @@ def ejecutar_indicadores():
     total_mano_de_obra = sumar_mano_de_obra_empleada()
     print(f'Total de mano de obra empleada: {total_mano_de_obra}')
 
-ejecutar_indicadores()    
+#ejecutar_indicadores()    
