@@ -8,3 +8,15 @@ class Empresa(BaseModel):
 
     class Meta:
         table_name = 'empresas'
+
+    def obtener_empresas():
+        empresas = []
+        empresas_en_bd = Empresa.select(Empresa.id, Empresa.razon_social, Empresa.cuit)
+        for empresa in empresas_en_bd:
+            plantilla = {
+                'id': empresa.id,
+                'cuit': empresa.cuit,
+                'razon_social': empresa.razon_social
+            }
+            empresas.append(plantilla)
+        return empresas

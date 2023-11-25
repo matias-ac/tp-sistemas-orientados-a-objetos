@@ -7,3 +7,14 @@ class Entorno(BaseModel):
 
     class Meta: 
         table_name = 'entornos'
+
+    def obtener_entornos():
+        entornos = []
+        entornos_en_bd = Entorno.select(Entorno.id, Entorno.nombre)
+        for entorno in entornos_en_bd:
+            plantilla = {
+                'id': entorno.id,
+                'nombre': entorno.nombre
+            }
+            entornos.append(plantilla)
+        return entornos
