@@ -91,13 +91,13 @@ GestionarObraPublica.nueva_obra(
     ubicacion=ubicacion_elegida
     )
 
-nueva_obra = Obra.nuevo_proyecto(
-    nombre=nombre_elegido, 
-    descripcion=descripcion_elegida,
-    tipo_de_obra = tipo_elegido,
-    entorno=entorno_elegido,
-    area_responsable=area_responsable_elegida,
-    ubicacion=ubicacion_elegida
-    )
+# nueva_obra = Obra(
+#     nombre=nombre_elegido, 
+#     descripcion=descripcion_elegida,
+#     tipo_de_obra = tipo_elegido,
+#     entorno=entorno_elegido,
+#     area_responsable=area_responsable_elegida,
+#     ubicacion=ubicacion_elegida
+#     )
 
-print(nueva_obra.nombre)
+# print(nueva_obra.nombre)

@@ -150,3 +150,28 @@ TIPO_CONTRATACION = [
     {'opcion': 10, 'nombre': 'Obra de emergencia'},
     {'opcion': 11, 'nombre': 'Donacion'},
 ]
+
+TEXTO_ENCABEZADO = '''
+|==========================================================|
+|---------------| BASE DE DATOS: OBRAS     |---------------|
+|==========================================================|
+'''
+
+TEXTO_OPCIONES = '''
+|==========================================================|
+|-----------------| Opciones disponibles |-----------------|
+|----------------------------------------------------------|
+| - Opción 1: Nuevo proyecto                               |
+| - Opción 2: Iniciar contratación                         |
+| - Opción 3: Adjudicar obra                               |
+| - Opción 4: Iniciar obra                                 |
+| - Opción 5: Actualizar porcentaje avance                 |
+| - Opción 6: Incrementar plazo                            |
+| - Opción 7: Incrementar mano obra                        |
+| - Opción 8: Finalizar obra                               |
+| - Opción 9: Rescindir obra                               |
+| - Opción 10: Salir de programa                           |
+|----------------------------------------------------------|
+'''
+
+ERROR_GENERICO = '# Operación fallida, intente nuevamente'

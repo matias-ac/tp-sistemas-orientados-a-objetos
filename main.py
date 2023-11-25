@@ -1,13 +1,12 @@
-from gestionar_obra_publica import GestionarObraPublica
-from modelo_orm import tablas
-from constantes import COLUMNAS_ELEGIDAS, DATASET
+from gestionar_obra_publica import crear_bd
+from interfaz_de_usuario import ejecutar_programa
+import os
+from bd import RUTA as ruta_bd
 
-GestionarObraPublica.conectar_db()
+if os.path.exists(ruta_bd):
+    print('La BD existe')
+else:
+    print('Se inicia proceso de creación de la BD')
+    crear_bd()
 
-GestionarObraPublica.extraer_datos(DATASET, COLUMNAS_ELEGIDAS)
-#print(GestionarObraPublica.ver_dataframe())
-
-#GestionarObraPublica.limpiar_datos()
-#print(GestionarObraPublica.ver_dataframe())
-
-GestionarObraPublica.mapear_orm(tablas)
+ejecutar_programa()

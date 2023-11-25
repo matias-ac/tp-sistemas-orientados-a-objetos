@@ -398,32 +398,92 @@ class GestionarObraPublica(GestionarObra):
                                 print("Se han persistido los datos en la BD.")           
                 
     @classmethod
-    def nueva_obra(cls):
+    def __solicitar_nombre(cls):
+        nombre = str(input('# Ingrese el nombre del proyecto: '))
+        while nombre.lstrip() == '' or nombre.isnumeric():
+            print('Ingreso incorrecto. Ingrese un nombre')
             nombre = str(input('# Ingrese el nombre del proyecto: '))
-            descripcion = str(input('# Ingrese la descripcion: '))
-
-            barrio = mostrar_informacion(BARRIOS, 'al barrio seleccionado')
-            # con el barrio ingresado, lo instanciamos (instanciamos ese registro)
-            # necesitamos la instancia para vincular ese barrio a la ubicacion
-            registro_barrio = Barrio.select().where(Barrio.id == barrio).first()
+        return nombre
+    
+    @classmethod
+    def __solicitar_descripcion(cls):
+        descripcion = str(input('# Ingrese la descripción: '))
+        while descripcion.lstrip() == '' or descripcion.isnumeric():
+            print('Ingreso incorrecto. Ingrese una descripción')
+            descripcion = str(input('# Ingrese la descripción: '))
+        return descripcion
+    
+    @classmethod
+    def __solicitar_direccion(cls):
+        direccion = str(input('# Ingrese la direccion: '))
+        while direccion.lstrip() == '' or direccion.isnumeric():
+            print('Ingreso incorrecto. Ingrese una direcccion')
             direccion = str(input('# Ingrese la direccion: '))
+        return direccion
+    
+    @classmethod
+    def __solicitar_barrio(cls):
+        barrios = Barrio.obtener_barrios()
+        for barrio in barrios:
+            id = barrio['id']
+            nombre = barrio['nombre']
+            print(f'{id} {nombre}')
+        opcion_ingresada = int(input('Opción: '))
+        registro_barrio = Barrio.select().where(Barrio.id == opcion_ingresada).first()
+        return registro_barrio
 
-            # con barrio y direccion creo la nueva ubicacion
-            try:
-                nueva_ubicacion = Ubicacion(direccion=direccion, barrio=registro_barrio)
-                nueva_ubicacion.save()
-            except:
-                print('OPCIÓN INGRESADA NO EXISTE - INGRESAR NUEVO REGISTRO')
+    @classmethod
+    def __crear_ubicacion(cls, direccion: str, barrio: Barrio):
+        try:
+            nueva_ubicacion = Ubicacion(direccion=direccion, barrio=barrio)
+            nueva_ubicacion.save()
+        except:
+            print('OPCIÓN INGRESADA NO EXISTE - INGRESAR NUEVO REGISTRO')
 
-            area_responsable = mostrar_informacion(AREAS_RESPONSABLES, 'al area responsable')
-            # con el area ingresada, la instanciamos (instanciamos ese registro)
-            registro_area = AreaResponsable.select().where(AreaResponsable.id == area_responsable).first()
+    @classmethod
+    def __solicitar_area_responsable(cls):
+        areas = AreaResponsable.obtener_areas_responsables()
+        for area in areas:
+            id = area['id']
+            nombre = area['nombre']
+            print(f'{id} {nombre}')
+        opcion_ingresada = int(input('Opción: '))
+        registro_area = AreaResponsable.select().where(AreaResponsable.id == opcion_ingresada).first()
+        return registro_area
+    
+    @classmethod
+    def __solicitar_tipo_de_obra(cls):
+        tipos_de_obra = TipoDeObra.obtener_tipos_de_obra()
+        for tipo_de_obra in tipos_de_obra:
+            id = tipo_de_obra['id']
+            nombre = tipo_de_obra['nombre']
+            print(f'{id} {nombre}')
+        opcion_ingresada = int(input('Opción: '))
+        registro_tipo_de_obra = TipoDeObra.select().where(TipoDeObra.id == opcion_ingresada).first()
+        return registro_tipo_de_obra
+    
+    @classmethod
+    def __solicitar_entorno(cls):
+        entornos = Entorno.obtener_entornos()
+        for entorno in entornos:
+            id = entorno['id']
+            nombre = entorno['nombre']
+            print(f'{id} {nombre}')
+        opcion_ingresada = int(input('Opción: '))
+        registro_entorno = Entorno.select().where(Entorno.id == opcion_ingresada).first()
+        return registro_entorno
 
-            tipo_de_obra = mostrar_informacion(TIPOS_DE_OBRAS, 'al tipo de obra')
-            # con la opción elegida, instanciamos el registro relacionado
-            registro_tipo_de_obra = TipoDeObra.select().where(TipoDeObra.id == tipo_de_obra).first()
-
-            entorno = Entorno.select().where(Entorno.id == 1).first()
+    @classmethod
+    def nueva_obra(cls):
+            nombre = cls.__solicitar_nombre()
+            descripcion = cls.__solicitar_descripcion()
+            registro_barrio = cls.__solicitar_barrio()
+            direccion = cls.__solicitar_direccion()
+            cls.__crear_ubicacion(direccion=direccion, barrio=registro_barrio)
+            ubicacion = Ubicacion.select().where(Ubicacion.direccion == direccion)
+            area_responsable = cls.__solicitar_area_responsable()
+            tipo_de_obra = cls.__solicitar_tipo_de_obra()
+            entorno = cls.__solicitar_entorno()
 
             nueva_obra = Obra.nuevo_proyecto(
                 nombre=nombre, 
@@ -431,7 +491,7 @@ class GestionarObraPublica(GestionarObra):
                 tipo_de_obra = tipo_de_obra,
                 entorno=entorno,
                 area_responsable=area_responsable,
-                ubicacion=nueva_ubicacion
+                ubicacion=ubicacion
                 )
             nueva_obra.save()
 
@@ -441,14 +501,15 @@ class GestionarObraPublica(GestionarObra):
                         
     @classmethod
     def ver_dataframe(cls):
-                try:
-                        return cls.__df
-                except:
-                        print('No existe el dataframe.')
+        try:
+            return cls.__df
+        except:
+            print('No existe el dataframe.')
 
 
-GestionarObraPublica.conectar_db()
-GestionarObraPublica.mapear_orm(tablas)
-GestionarObraPublica.extraer_datos(DATASET,COLUMNAS_ELEGIDAS)
-GestionarObraPublica.limpiar_datos()
-GestionarObraPublica.cargar_datos()
+def crear_bd():     
+    GestionarObraPublica.conectar_db()
+    GestionarObraPublica.mapear_orm(tablas)
+    GestionarObraPublica.extraer_datos(DATASET,COLUMNAS_ELEGIDAS)
+    GestionarObraPublica.limpiar_datos()
+    GestionarObraPublica.cargar_datos()
