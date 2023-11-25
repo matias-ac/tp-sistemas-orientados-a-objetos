@@ -1,6 +1,7 @@
 from obra import Obra
 from constantes import *
 from gestionar_obra_publica import GestionarObraPublica
+from indicadores import ejecutar_indicadores
 
 def ejecutar_opcion_ingresada(opcion:int):
     match opcion:
@@ -68,6 +69,10 @@ def ejecutar_opcion_ingresada(opcion:int):
                 print(ERROR_GENERICO)
 
         case 10:
+            print('\n|=========| Indicadores |==========|')
+            ejecutar_indicadores()
+
+        case 11:
             print('Saliendo del programa...')
             return
 

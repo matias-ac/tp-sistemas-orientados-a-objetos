@@ -170,7 +170,8 @@ TEXTO_OPCIONES = '''
 | - Opción 7: Incrementar mano obra                        |
 | - Opción 8: Finalizar obra                               |
 | - Opción 9: Rescindir obra                               |
-| - Opción 10: Salir de programa                           |
+| - Opción 10: Ejecutar indicadores                        |
+| - Opción 11: Salir de programa                           |
 |----------------------------------------------------------|
 '''
 
